@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Registering Slash Commands | Battle Frontier Discord Bot</title>
+  <link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<main>
+<nav aria-label="Guide navigation">
+  <a href="../">Battle Frontier home</a>
+</nav>
+<h1 id="2-tech--registering-slash-commands">Registering Slash Commands</h1>
+<p>Slash commands must be deployed to Discord <strong>once</strong> (or
+whenever the command definitions change).</p>
+<pre class="bash"><code>node loadSlashCommands.js</code></pre>
+<p>This registers both:</p>
+<ul>
+<li><strong>Global commands</strong> — available in all servers (may
+take up to 1 hour to propagate)</li>
+<li><strong>Guild commands</strong> — available instantly in the server
+specified by <code>guildId</code></li>
+</ul>
+<blockquote>
+<p>Re-run this script any time you add, rename, or change a slash
+command's options.</p>
+</blockquote>
+<footer class="guide-footer">
+  <a href="../">Battle Frontier home</a>
+</footer>
+</main>
+</body>
+</html>

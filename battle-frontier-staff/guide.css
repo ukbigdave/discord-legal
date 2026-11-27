@@ -1,0 +1,51 @@
+:root { color-scheme: light dark; }
+body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; }
+main {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+h1, h2, h3 { line-height: 1.25; }
+h2 { margin-top: 1.5em; }
+hr {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, CanvasText 25%, Canvas);
+}
+blockquote {
+  margin-inline: 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 0.25rem solid color-mix(in srgb, CanvasText 25%, Canvas);
+}
+code {
+  font-family: ui-monospace, monospace;
+  background: color-mix(in srgb, CanvasText 7%, Canvas);
+  border-radius: 0.25rem;
+  padding: 0.1em 0.25em;
+  overflow-wrap: anywhere;
+}
+pre {
+  padding: 1rem;
+  overflow-x: auto;
+  background: color-mix(in srgb, CanvasText 7%, Canvas);
+  border-radius: 0.5rem;
+}
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+table { width: 100%; border-collapse: collapse; }
+th, td {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid color-mix(in srgb, CanvasText 25%, Canvas);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+th { background: color-mix(in srgb, CanvasText 7%, Canvas); }
+
+a { color: LinkText; }
+.guide-nav ul { padding-inline-start: 1.5rem; }
+.guide-nav li + li { margin-top: 0.5rem; }
+.guide-footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, CanvasText 25%, Canvas);
+}

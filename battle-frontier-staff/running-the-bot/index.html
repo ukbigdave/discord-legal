@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Running the Bot | Battle Frontier Discord Bot</title>
+  <link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<main>
+<nav aria-label="Guide navigation">
+  <a href="../">Battle Frontier home</a>
+</nav>
+<h1 id="3-tech--running-the-bot">Running the Bot</h1>
+<h2 id="direct-start">Direct start</h2>
+<pre class="bash"><code>node bot.js</code></pre>
+<h2 id="production-with-pm2--recommended">Production (with PM2 —
+recommended)</h2>
+<pre class="bash"><code>npm install -g pm2
+pm2 start bot.js --name battlefrontier
+pm2 save
+pm2 startup   # follow the printed instructions to auto-start on reboot</code></pre>
+<p><strong>Useful PM2 commands:</strong></p>
+<pre class="bash"><code>pm2 logs battlefrontier      # live log tail
+pm2 restart battlefrontier   # restart after code changes
+pm2 stop battlefrontier      # stop the bot
+pm2 status                   # process overview</code></pre>
+<h2 id="database-location">Database location</h2>
+<pre><code>config/battlefrontier.db</code></pre>
+<p>The schema is created automatically on first start. Back this file up
+regularly — it contains all registered users and points.</p>
+<footer class="guide-footer">
+  <a href="../">Battle Frontier home</a>
+</footer>
+</main>
+</body>
+</html>
