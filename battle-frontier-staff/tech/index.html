@@ -11,7 +11,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap bar">
   <a class="brand" href="../"><span class="mark" aria-hidden="true">BF</span>Battle Frontier</a>
-  <nav aria-label="Handbook"><a href="../#guides">Guides</a><a href="../modmail/">Modmail</a><a href="../tech/">Technical</a><a href="../commands/">Command index</a></nav>
+  <nav aria-label="Handbook"><a href="../#guides">Roles</a><a href="../#workflows">Workflows</a><a href="../modmail/">Modmail</a><a href="../tech/">Technical</a><a href="../commands/">Command index</a></nav>
 </div></header>
 <main class="wrap inside" id="main">
 <a class="back" href="../">← Handbook home</a>
@@ -19,6 +19,7 @@
 <div class="layout">
 <nav class="contents" aria-label="On this page"><p>On this page</p><ul>
 <li><a href="#set-up-an-instance">Set up an instance</a></li>
+<li><a href="#external-services">Which services does the bot contact?</a></li>
 <li><a href="#maintain-an-existing-instance">Maintain an existing instance</a></li>
 </ul></nav>
 <article><h2 id="set-up-an-instance">Set up an instance</h2>
@@ -27,6 +28,10 @@
 <li><a href="../slash-commands/">Register slash commands</a> for the application and configured server.</li>
 <li><a href="../running-the-bot/">Start the bot</a> and check the bot’s activity and private help in Discord.</li>
 </ol>
+<h2 id="external-services">Which services does the bot contact?</h2>
+<p><strong>Discord.</strong> The bot uses Discord’s Gateway to receive interactions, DMs, joins and reactions. Through Discord’s API it delivers messages and files, manages threads and roles, and registers slash commands.</p>
+<p><strong>Zygarden.</strong> When staff run <code>/generate_rounds</code>, the bot reads the regional brackets from <code>api.zygarden.gg</code>. It uses the team names in that round to create Discord threads. The read works without the tournament write token. The bot also contains authenticated calls to start a tournament, advance a round and change deadlines. The current slash commands do not reach those calls. <a href="../brackets/#zygarden-api">See which command uses which endpoint</a>.</p>
+<p>These are the two service APIs used in the bot source. The league catalog, Worlds qualifier list, and modmail thread links are stored locally. Discord holds the modmail conversation. Staff use Dyno separately for role assignment.</p>
 <h2 id="maintain-an-existing-instance">Maintain an existing instance</h2>
 <ul>
 <li><a href="../running-the-bot/#back-up-live-data">Back up live data</a> before upgrades or a restore. Preserve active modmail links as well as configuration and league records.</li>

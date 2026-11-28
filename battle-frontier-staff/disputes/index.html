@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Disputes and rulings · Battle Frontier</title>
+  <link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap bar">
+  <a class="brand" href="../"><span class="mark" aria-hidden="true">BF</span>Battle Frontier</a>
+  <nav aria-label="Handbook"><a href="../#guides">Roles</a><a href="../#workflows">Workflows</a><a href="../modmail/">Modmail</a><a href="../tech/">Technical</a><a href="../commands/">Command index</a></nav>
+</div></header>
+<main class="wrap inside" id="main">
+  <a class="back" href="../">← Handbook home</a>
+  <div class="intro">
+    <h1>Disputes and rulings</h1>
+    <p>A captain reports a problem with a match. A referee checks the evidence, drafts a decision, and sends the ruling to both captains. Here’s how to handle each handoff in Discord.</p>
+  </div>
+  <div class="layout">
+    <nav class="contents" aria-label="On this page"><p>On this page</p>
+      <ul>
+        <li><a href="#file-a-dispute">File a dispute</a></li>
+        <li><a href="#match-the-evidence">Match evidence to the case</a></li>
+        <li><a href="#review-the-case">Review and draft</a></li>
+        <li><a href="#publish-the-ruling">Publish the ruling</a></li>
+        <li><a href="#appeal-a-decision">Appeal a decision</a></li>
+        <li><a href="#dispute-flowchart">Dispute flowchart</a></li>
+      </ul>
+    </nav>
+    <article>
+      <h2 id="file-a-dispute">File a dispute</h2>
+      <p><strong>Member or captain.</strong> For a battle issue, choose <a href="../members/#cmd-dispute-technical-error"><code>/dispute technical error</code></a> and include the video link. For a scheduling or communication issue, choose <a href="../members/#cmd-dispute-coordination"><code>/dispute coordination</code></a> and include both time zones. DM the bot if you need a referee to help choose the route.</p>
+      <p>Gather the player and captain communication screenshots, match details, score of the other games, and a short account of what happened. Use the <a href="../members/#submit-a-dispute">submission checklist</a> when filling out the command.</p>
+      <p>The bot opens a thread under the configured Disputes parent and DMs you the case details and screenshots before posting them for staff. If your DMs were blocked, ask staff to check for a partially created thread before submitting again.</p>
+
+      <h2 id="match-the-evidence">Match evidence to the case</h2>
+      <p><strong>Member.</strong> For additional evidence, send a new DM to the bot with the file or link, the two teams and the battle number. Follow-up DMs go to your modmail thread, even when you reply to the dispute confirmation.</p>
+      <p><strong>Referee.</strong> Find the case under the Disputes parent by its type, region, tier and team. For follow-up material, use <a href="../modmail/#find-the-thread-and-read-the-evidence"><code>/list</code></a> to find the member’s modmail. Select <strong>Dispute Evidence</strong> to label that thread and notify the configured evidence role. Match the material to the case yourself. Use <a href="../modmail/#reply-to-the-member"><code>/reply</code></a> there if you need the member to clarify something.</p>
+
+      <h2 id="review-the-case">Review and draft</h2>
+      <p><strong>Referee.</strong> Read both screenshots and any follow-up evidence. Staff can discuss the case in the dispute thread. If a 🏆, 🔁 or ❌ reaction on a bot message there reaches exactly six, the bot prompts staff and marks the thread <code>[ANNOUNCE]</code>. The count can include the bot’s own reaction. Staff still decide the outcome. <a href="../staff/#review-a-dispute">How dispute reactions work</a></p>
+      <p>Pick a private decision template, such as <a href="../staff/#cmd-template-rematch"><code>/template rematch</code></a> for a replay. Check player names, game number, score, and explanation. For a communication ruling, fill in any timestamp placeholder. <a href="../staff/#draft-a-ruling">Ruling templates and their fields</a></p>
+
+      <h2 id="publish-the-ruling">Publish the ruling</h2>
+      <p><strong>Referee.</strong> From the case thread, run <a href="../staff/#cmd-announce"><code>/announce</code></a> with both captains and the final text. Check the posted ruling in the configured Announcements channel. The bot mentions both captains and tries to prefix the source thread with <code>[CL]</code>.</p>
+      <p>For a follow-up attached to an existing ruling, open the channel containing that message. Use <a href="../staff/#cmd-reply-announce"><code>/reply-announce</code></a> with the message ID, both captains, and the follow-up text.</p>
+
+      <h2 id="appeal-a-decision">Appeal a decision</h2>
+      <p><strong>Member or captain.</strong> Use <a href="../members/#cmd-dispute-appeal"><code>/dispute appeal</code></a> with the previous decision, match details, and evidence. This opens an appeal thread and mentions the appeal role when configured.</p>
+      <p><strong>Lead referee.</strong> Review the previous ruling and evidence, then publish the appeal decision with <a href="../staff/#cmd-lead-announce"><code>/lead-announce</code></a>. The bot posts a Dispute Appeal Announcement in the configured channel and mentions both captains.</p>
+
+      <h2 id="dispute-flowchart">Dispute flowchart</h2>
+      <figure class="flowchart">
+        <img width="476" height="1033" src="../diagrams/disputes.svg" alt="The bot routes the original submission to a dispute thread and follow-up DMs to modmail. Referees bring the evidence together, review the case and publish their ruling." loading="lazy">
+        <figcaption><a href="../diagrams/disputes.svg">Open the full-size dispute flowchart</a></figcaption>
+      </figure>
+    </article>
+  </div>
+</main>
+<footer class="foot"><div class="wrap bar"><a href="../">Battle Frontier home</a><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

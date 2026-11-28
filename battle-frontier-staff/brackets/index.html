@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Brackets and match rounds · Battle Frontier</title>
+  <link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap bar">
+  <a class="brand" href="../"><span class="mark" aria-hidden="true">BF</span>Battle Frontier</a>
+  <nav aria-label="Handbook"><a href="../#guides">Roles</a><a href="../#workflows">Workflows</a><a href="../modmail/">Modmail</a><a href="../tech/">Technical</a><a href="../commands/">Command index</a></nav>
+</div></header>
+<main class="wrap inside" id="main">
+<a class="back" href="../">← Handbook home</a>
+<div class="intro"><h1>Brackets and match rounds</h1><p>Zygarden holds the tournament matchups. Use Discord to give each pair of teams a place to coordinate, or to check who has qualified for Worlds.</p></div>
+<div class="layout">
+<nav class="contents" aria-label="On this page"><p>On this page</p><ul>
+<li><a href="#find-a-bracket">Find a bracket</a></li>
+<li><a href="#generate-match-threads">Create matchup threads</a></li>
+<li><a href="#change-a-tournament">Change a tournament</a></li>
+<li><a href="#worlds-and-league-roles">Worlds and team roles</a></li>
+<li><a href="#zygarden-api">What the Zygarden API supplies</a></li>
+</ul></nav>
+<article><h2 id="find-a-bracket">Find a bracket</h2>
+<p>Ask your organizer for the published Zygarden link for your region and tier, or the relevant Worlds pool. Open that tournament page to see your bracket.</p>
+<p><code>/brackets</code> has choices for NA, EMEA, LATAM, APAC and Worlds. The bot builds a list of tournament links from the IDs saved with its code. The current handler tries to edit a Discord reply before creating one, so the list fails to appear. The corresponding <code>/manage_brackets</code> choices are intended to show organizer links, but the bot has no handler for those commands.</p>
+<h2 id="generate-match-threads">Create matchup threads for one round</h2>
+<p>As a round organizer, use <code>/generate_rounds</code> when the pairings are ready on Zygarden. The command defaults to <strong>Manage Channels</strong>.</p>
+<ol>
+<li>Choose the region, a whole round number from 1 to 7, and a Discord channel where the bot can create private threads. For example, choose <strong>NA</strong>, round <strong>2</strong>, and your matchup channel.</li>
+<li>The bot reads round 2 for each configured NA bracket in this example. It skips missing rounds and pairings without two teams. For each complete pairing it creates a private thread named for both teams and mentions the organizer.</li>
+<li>Open the threads and give the appropriate team members access. The bot requests one-week auto-archive. Check the channel before retrying a run, even after an error, because another run can create duplicate threads.</li>
+</ol>
+<p>Creating threads leaves the Zygarden pairings and scores intact. <a href="../code-notes/#cmd-generate-rounds">Round command options</a></p>
+<h2 id="change-a-tournament">Start a tournament, advance a round or change deadlines</h2>
+<p>Use Zygarden’s organizer interface for these changes. The Discord picker includes <code>/tournament start</code>, <code>/tournament progress</code> and <code>/tournament edit</code>. They were designed for bulk changes across regional brackets. The registered names currently miss the bot’s handlers, so selecting them does not update Zygarden.</p>
+<p>After the organizer advances the round on Zygarden, use <a href="#generate-match-threads">Create matchup threads</a> for that round if teams need new Discord threads.</p>
+<h2 id="worlds-and-league-roles">Check Worlds qualifiers or change a team role</h2>
+<ul>
+<li><strong>Who qualified?</strong> <code>/worlds</code> privately displays the local qualification list by region. Staff maintain it with <code>/worlds_admin add</code>. Check the list first because repeated additions can duplicate a team. <code>/worlds_admin reset</code> immediately clears every region. The admin commands default to Manage Channels.</li>
+<li><strong>Where is the Worlds bracket?</strong> Ask for the published Worlds tournament link. Adding a qualifier updates the bot’s list in <code>config/worlds.json</code>. Seeding or updating the tournament itself happens on Zygarden.</li>
+<li><strong>Who has a team role?</strong> Bot admins use <code>/settings-league-show</code> to inspect the local team catalog and <code>/settings-league-update</code> to manage teams and Discord roles. The bot loads its published bracket IDs separately from <code>constants.js</code>. <a href="../admin/#manage-the-league-catalog">Manage the league catalog</a></li>
+</ul>
+<h2 id="zygarden-api">What the Zygarden API supplies</h2>
+<p>The regional and Worlds link lists point at <code>zygarden.gg</code>. Opening a published bracket link takes the reader to a web page. Generating match threads makes a separate request from the bot to <code>api.zygarden.gg</code>.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Zygarden API operations"><table>
+<thead><tr><th scope="col">Operation</th><th scope="col">Bot behaviour</th></tr></thead>
+<tbody>
+<tr><td>Read bracket pairings</td><td><code>/generate_rounds</code> sends <code>GET /api/v1/tournament/{id}/brackets</code> for each configured tournament in the region. It reads the selected round’s matchups without sending a bearer token.</td></tr>
+<tr><td>Start, advance or edit</td><td>The repository contains helpers for <code>POST …/start</code>, <code>PUT …/progress</code>, and <code>PUT …/ongoing-round-settings</code>. They use the locally configured <code>bearerToken</code>. The current tournament slash commands do not reach these helpers.</td></tr>
+</tbody></table></div>
+<p><a href="../tech/#external-services">See which services the bot uses across workflows</a></p>
+<p>At season rollover, check the tournament IDs in <code>constants.js</code> with the organizers. Update the bot’s configuration in code if the new season uses different brackets. <a href="../slash-commands/">Redeploy slash commands</a> when their choices change.</p>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap bar"><a href="../">Battle Frontier home</a><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>
