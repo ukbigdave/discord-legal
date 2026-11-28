@@ -231,6 +231,19 @@ tournament features</td>
 are gitignored</strong> — they will never be committed.</p>
 </blockquote>
 <hr />
+<h2 id="optional--welcome-dms">Optional — Welcome DMs</h2>
+<p>Create <code>config/welcomeDM.json</code> to send a direct message to
+new members of the server configured by <code>guildId</code>.</p>
+<pre class="json"><code>{
+  &quot;message&quot;: &quot;Welcome {username}, thanks for joining The Battle Frontier please make your way to &lt;#1148324281244205149&gt;  to read the rules and most importantly to select roles to gain access to relevant areas of the server\n\nGlad to have you on board!&quot;
+}</code></pre>
+<p>The bot replaces <code>{username}</code> with the joining member's
+Discord username. Use a non-empty message that fits within 2,000
+characters after the substitution. If the file is missing, welcome DMs
+are disabled. The bot checks the file on the first eligible join and
+caches the result. Restart the bot after adding, editing, or removing
+the file. Enable <strong>Server Members Intent</strong> in the Discord
+Developer Portal for the bot to receive join events.</p>
 <h2 id="step-3--invite-the-bot-to-your-server">Step 3 — Invite the bot
 to your server</h2>
 <p>Go to the Developer Portal → OAuth2 → URL Generator:</p>
