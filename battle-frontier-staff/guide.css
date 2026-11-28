@@ -117,3 +117,27 @@ tbody tr:last-child td { border-bottom: 0; }
   .mast nav { flex-wrap: wrap; }
   th, td { padding: .55rem; }
 }
+
+.spotlight-links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+.spotlight-links a:not(.button) { color: white; }
+.flowchart {
+  position: relative; width: fit-content; max-width: 100%;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--surface);
+  overflow: hidden;
+}
+.flowchart img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.flowchart figcaption { border-top: 1px solid var(--line); padding: .65rem 1rem; }
+.command-search label { display: block; font-weight: 700; }
+.command-search input[type="search"] {
+  width: 100%; max-width: 35rem; margin-block: .3rem;
+  padding: .65rem .8rem; border: 1px solid var(--muted); border-radius: .4rem;
+  background: var(--surface); color: var(--ink); font: inherit;
+}
+[id^="cmd-"] { scroll-margin-block-start: 1rem; }
+[id^="cmd-"]:target { background-color: #e4f1cd; }
+
+.flowchart figcaption a::after { content: ""; position: absolute; inset: 0; cursor: zoom-in; }
+.command-group + .command-group { margin-top: 2rem; }

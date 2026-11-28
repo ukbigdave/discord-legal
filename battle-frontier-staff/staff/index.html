@@ -11,7 +11,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap bar">
   <a class="brand" href="../"><span class="mark" aria-hidden="true">BF</span>Battle Frontier</a>
-  <nav aria-label="Handbook"><a href="../#guides">Guides</a><a href="../modmail/">Modmail</a><a href="../tech/">Technical</a></nav>
+  <nav aria-label="Handbook"><a href="../#guides">Guides</a><a href="../modmail/">Modmail</a><a href="../tech/">Technical</a><a href="../commands/">Command index</a></nav>
 </div></header>
 <main class="wrap inside" id="main">
 <a class="back" href="../">← Handbook home</a>
@@ -20,6 +20,7 @@
 <nav class="contents" aria-label="On this page"><p>On this page</p><ul>
 <li><a href="#work-the-modmail-queue">Work the modmail queue</a></li>
 <li><a href="#review-a-dispute">Review a dispute</a></li>
+<li><a href="#dispute-flowchart">Dispute flowchart</a></li>
 <li><a href="#draft-a-ruling">Draft a ruling</a></li>
 <li><a href="#publish-or-follow-up">Publish or follow up</a></li>
 <li><a href="#run-league-operations">Run league operations</a></li>
@@ -30,6 +31,11 @@
 <h2 id="review-a-dispute">Review a dispute</h2>
 <p>Look in the <strong>Disputes parent</strong> for a thread named by dispute type, region, tier and team. It inherits parent visibility. Check both communication screenshots and the <a href="../members/#submit-a-dispute">member’s submission details</a>. Technical issues, coordination issues, and appeals can each mention their own review role. The Dispute log can also receive a new-case notice. Match follow-up DMs to the case via modmail.</p>
 <p>On a bot-authored message in a dispute thread, exactly six 🏆 (defwin), 🔁 (rematch), or ❌ (no rematch) reactions prompt staff and add <code>[ANNOUNCE]</code> to the thread name. The count can include the bot’s reaction and does not filter by voter role. Review the evidence and publish the decision yourself. The registered <code>/start_vote</code> command currently lacks a working handler.</p>
+<h2 id="dispute-flowchart">Dispute flowchart</h2>
+<figure class="flowchart">
+  <img width="476" height="1033" src="../diagrams/disputes.svg" alt="A dispute and its screenshots reach referees. Follow-up DMs arrive through modmail. Staff review the evidence, draft a ruling and publish it manually." loading="lazy">
+  <figcaption><a href="../diagrams/disputes.svg">Open the full-size dispute flowchart</a></figcaption>
+</figure>
 <h2 id="draft-a-ruling">Draft a ruling</h2>
 <p>Use a <code>/template</code> command to get a <strong>private draft</strong>. Its default permission is <strong>Moderate Members</strong>. Enter the competition field as text (up to 60 characters) and select game 1–3 where required. Check names, scores and rule references. Replace any <code>TIMESTAMP</code> placeholder before sending.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Reference table"><table>
@@ -41,42 +47,42 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr id="cmd-template-noshow" class="odd">
 <td><code>/template noshow</code></td>
 <td><code>player</code>, <code>opponent</code>, <code>field</code>, <code>score</code></td>
 <td>Starts the series at the supplied score to zero and asks players to reschedule remaining games.</td>
 </tr>
-<tr class="even">
+<tr id="cmd-template-noshow-after-round-ends" class="even">
 <td><code>/template noshow_after_round_ends</code></td>
 <td><code>player</code>, <code>opponent</code>, <code>field</code></td>
 <td>Awards 3–0 and directs the recipient to DM staff about updating the score.</td>
 </tr>
-<tr class="odd">
+<tr id="cmd-template-nocomms-warn" class="odd">
 <td><code>/template nocomms warn</code></td>
 <td><code>player</code>, <code>opponent</code>, <code>field</code>, <code>opposing_captain</code></td>
 <td>Requests a response and evidence by a deadline.</td>
 </tr>
-<tr class="even">
+<tr id="cmd-template-nocomms-penalty" class="even">
 <td><code>/template nocomms penalty</code></td>
 <td><code>player</code>, <code>opponent</code>, <code>opposing_captain</code></td>
 <td>Grants a 1–0 lead and asks players to finish by a deadline.</td>
 </tr>
-<tr class="odd">
+<tr id="cmd-template-defwin" class="odd">
 <td><code>/template defwin</code></td>
 <td><code>player</code>, <code>opponent</code>, <code>game_number</code>, <code>field</code>, <code>explanation</code>, <code>frame_drop</code>, <code>device_issue</code></td>
 <td>Awards the specified game to the player. Each true flag appends explanatory text.</td>
 </tr>
-<tr class="even">
+<tr id="cmd-template-rematch" class="even">
 <td><code>/template rematch</code></td>
 <td><code>player</code>, <code>opponent</code>, <code>game_number</code>, <code>field</code>, <code>explanation</code>, <code>frame_drop</code>, <code>device_issue</code></td>
 <td>Directs a replay of the specified game. Each true flag appends explanatory text.</td>
 </tr>
-<tr class="odd">
+<tr id="cmd-template-no-rematch" class="odd">
 <td><code>/template no_rematch</code></td>
 <td><code>player</code>, <code>opponent</code>, <code>game_number</code>, <code>field</code>, <code>explanation</code></td>
 <td>Denies a rematch and tells recipients to score the game for the opponent.</td>
 </tr>
-<tr class="even">
+<tr id="cmd-template-no-defwin" class="even">
 <td><code>/template no_defwin</code></td>
 <td><code>player</code>, <code>opponent</code>, <code>game_number</code>, <code>field</code>, <code>explanation</code></td>
 <td>Denies a defwin and tells recipients to score the game for the opponent.</td>
@@ -93,22 +99,22 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr id="cmd-announce" class="odd">
 <td><code>/announce</code></td>
 <td><code>captain-1</code>, <code>captain-2</code>, <code>message</code></td>
 <td>Staff posts a <strong>Dispute Announcement</strong> in <strong>Announcements</strong> and mentions both captains. If the source can be renamed, it gets the <code>[CL]</code> prefix. Review the destination for the posted ruling. The prefix is a status marker.</td>
 </tr>
-<tr class="even">
+<tr id="cmd-lead-announce" class="even">
 <td><code>/lead-announce</code></td>
 <td><code>captain-1</code>, <code>captain-2</code>, <code>message</code></td>
 <td>Lead staff posts a <strong>Dispute Appeal Announcement</strong> to the same destination with both mentions. The flow ends after posting and private confirmation.</td>
 </tr>
-<tr class="odd">
+<tr id="cmd-reply-announce" class="odd">
 <td><code>/reply-announce</code></td>
 <td><code>captain-1</code>, <code>captain-2</code>, <code>message</code>, <code>message-id</code></td>
 <td>Staff replies to the specified message in the current channel with the ruling and both mentions. A missing message prompts staff to check the channel and ID.</td>
 </tr>
-<tr class="even">
+<tr id="cmd-say" class="even">
 <td><code>/say</code></td>
 <td><code>channel</code>, <code>message</code></td>
 <td>Staff sends text as the bot to the chosen sendable channel.</td>
@@ -119,7 +125,7 @@
 <h2 id="run-league-operations">Run league operations</h2>
 <ul>
 <li><strong>Match threads.</strong> With Manage Channels, use <code>/generate_rounds</code> with a region, a whole round number from 1–7, and a channel that supports private threads. Check the existing threads first. Each run can create duplicates. Invite the intended teams after creation.</li>
-<li><strong>Team ban slots.</strong> <code>/ban</code> accepts the team, opponent and two slot numbers (1 or higher). It saves one open entry per submitting user and attempts a confirmation DM. A later submission overwrites that user’s entry. Locking, reviewing and exporting through Discord are currently disconnected.</li>
+<li id="cmd-ban"><strong>Team ban slots.</strong> <code>/ban</code> accepts the team, opponent and two slot numbers (1 or higher). It saves one open entry per submitting user and attempts a confirmation DM. A later submission overwrites that user’s entry. Locking, reviewing and exporting through Discord are currently disconnected.</li>
 <li><strong>Worlds.</strong> View qualifications with <code>/worlds</code>. Use <code>/worlds_admin add</code> with team, region and tier, then check for duplicates. <code>/worlds_admin reset</code> clears all four regions immediately. Both admin commands default to Manage Channels.</li>
 </ul>
 <p><a href="../code-notes/">Bracket commands, paused features and known gaps</a></p>

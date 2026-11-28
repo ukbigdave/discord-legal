@@ -11,7 +11,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap bar">
   <a class="brand" href="../"><span class="mark" aria-hidden="true">BF</span>Battle Frontier</a>
-  <nav aria-label="Handbook"><a href="../#guides">Guides</a><a href="../modmail/">Modmail</a><a href="../tech/">Technical</a></nav>
+  <nav aria-label="Handbook"><a href="../#guides">Guides</a><a href="../modmail/">Modmail</a><a href="../tech/">Technical</a><a href="../commands/">Command index</a></nav>
 </div></header>
 <main class="wrap inside" id="main">
 <a class="back" href="../">← Handbook home</a>
@@ -60,54 +60,54 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr id="cmd-brackets" class="odd">
 <td><code>/brackets na</code>, <code>/brackets latam</code>, <code>/brackets emea</code>, <code>/brackets apac</code>, <code>/brackets worlds</code></td>
 <td>None</td>
 <td>Global. Builds an embed linking to the selected brackets on Zygarden. Dispatch calls an edit-only handler without acknowledging the command, so the links fail to display through the slash command.</td>
 </tr>
-<tr class="even">
+<tr id="cmd-manage-brackets" class="even">
 <td><code>/manage_brackets na</code>, <code>/manage_brackets latam</code>, <code>/manage_brackets emea</code>, <code>/manage_brackets apac</code>, <code>/manage_brackets worlds</code></td>
 <td>None</td>
 <td>Defaults to Moderate Members. Registered without a dispatcher. The bracket helpers can generate management links through a flag.</td>
 </tr>
-<tr class="odd">
+<tr id="cmd-generate-rounds" class="odd">
 <td><code>/generate_rounds</code></td>
 <td>Required <code>region</code>, numeric <code>round</code> from 1 to 7, and <code>channel</code>. Use a whole round number and a channel that supports private threads.</td>
 <td>Defaults to Manage Channels. Reads the selected round for each regional bracket from Zygarden. Creates one private <code>Team 1 vs Team 2</code> thread per matchup with both teams present, with one-week auto-archive. Mentions the invoker, without assigning team members. Staff control who can join. Re-running can create duplicate threads.</td>
 </tr>
-<tr class="even">
+<tr id="cmd-tournament-start" class="even">
 <td><code>/tournament start</code></td>
 <td>None</td>
 <td>Defaults to Manage Channels. Registered without a matching dispatcher. Intended to start every configured regional bracket through the Zygarden API.</td>
 </tr>
-<tr class="odd">
+<tr id="cmd-tournament-progress" class="odd">
 <td><code>/tournament progress</code></td>
 <td>None</td>
 <td>Defaults to Manage Channels. Registered without a matching dispatcher. Intended to advance every configured regional bracket to the next round.</td>
 </tr>
-<tr class="even">
+<tr id="cmd-tournament-edit" class="even">
 <td><code>/tournament edit</code></td>
 <td>Optional <code>battle_party</code>, <code>matchup_reveal</code>, <code>round_end</code>, <code>team_roster</code></td>
 <td>Defaults to Manage Channels. Registered without a matching dispatcher. Intended to update deadlines across regional brackets using ISO 8601 strings such as <code>2026-11-28T23:15:00Z</code>.</td>
 </tr>
-<tr class="odd">
+<tr id="cmd-worlds" class="odd">
 <td><code>/worlds</code></td>
 <td>None</td>
 <td>Privately displays qualified teams grouped by region from <code>config/worlds.json</code>. This is the qualification list. Legacy string-only entries normalize to a missing tier, which can break the display.</td>
 </tr>
-<tr class="even">
+<tr id="cmd-worlds-admin-add" class="even">
 <td><code>/worlds_admin add</code></td>
 <td>Required <code>team_name</code>, <code>region</code>, <code>tier</code></td>
 <td>Defaults to Manage Channels. Appends one qualification and confirms privately. Repeating the same entry can create duplicates. Use <code>/worlds</code> to check the result.</td>
 </tr>
-<tr class="odd">
+<tr id="cmd-worlds-admin-reset" class="odd">
 <td><code>/worlds_admin reset</code></td>
 <td>None</td>
 <td>Defaults to Manage Channels. Clears the qualifications in all four regions immediately, with no confirmation step before clearing.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Team slot submissions via <code>/ban</code> save locally. <code>/lockban</code>, <code>/viewban</code> and <code>/dumpban</code> are registered but currently lack matching dispatch. The separate <code>/start_vote</code> command also lacks dispatch. Staff can still <a href="../staff/#review-a-dispute">review reactions and publish rulings</a>.</p>
+<p id="cmd-team-ban-tools">Team slot submissions via <code>/ban</code> save locally. <code>/lockban</code>, <code>/viewban</code> and <code>/dumpban</code> are registered but currently lack matching dispatch. The separate <code>/start_vote</code> command also lacks dispatch. Staff can still <a href="../staff/#review-a-dispute">review reactions and publish rulings</a>.</p>
 <h2 id="maintenance-checks">Maintenance checks</h2>
 <p>Before retiring a workflow, confirm who uses it, inspect deployed commands and existing Discord component messages, and check shared configuration and data. Staff usage is still under review for reply announcements, the league catalog, Worlds lists, round generation, tournament changes and team slot bans.</p>
 <p>Trace definitions in <code>loadSlashCommands.js</code> and <code>slash_commands/managementDefinitions.js</code> through dispatch in <code>bot.js</code> and the relevant handler. Check nested options, permissions, both old and current buttons, selects and reactions. Keep source guide flow anchors stable.</p>

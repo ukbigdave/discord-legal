@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Command index · Battle Frontier</title>
+  <link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap bar">
+  <a class="brand" href="../"><span class="mark" aria-hidden="true">BF</span>Battle Frontier</a>
+  <nav aria-label="Handbook"><a href="../#guides">Guides</a><a href="../modmail/">Modmail</a><a href="../tech/">Technical</a><a href="./" aria-current="page">Command index</a></nav>
+</div></header>
+<main class="wrap inside" id="main">
+<a class="back" href="../">← Handbook home</a>
+<div class="intro"><h1>Command index</h1><p>Select a slash command for its instructions, permissions or current limitations. For retired commands, see <a href="../code-notes/#paused-features">paused features</a>.</p></div>
+<div class="layout">
+<nav class="contents" aria-label="Command groups">
+  <p>Command groups</p>
+  <ul>
+      <li><a href="#help-and-disputes">Help and disputes</a></li>
+      <li><a href="#tickets">Modmail and private tickets</a></li>
+      <li><a href="#rulings">Rulings and staff messages</a></li>
+      <li><a href="#settings">Server and league settings</a></li>
+      <li><a href="#matches">Match operations and Worlds</a></li>
+      <li><a href="#unavailable">Registered but unavailable</a></li>
+  </ul>
+</nav>
+<article>
+  <div class="command-search" hidden>
+    <label for="command-filter">Find a command or task</label>
+    <input id="command-filter" type="search" placeholder="e.g. /reply or ruling" autocomplete="off">
+    <p role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+    <section class="command-group" aria-labelledby="help-and-disputes">
+      <h2 id="help-and-disputes">Help and disputes</h2>
+      <div class="table-scroll" role="region" aria-labelledby="help-and-disputes" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+        <tr>
+          <td><a href="../admin/#cmd-help"><code>/help</code></a></td>
+          <td>See a private overview of the commands available to your role.</td>
+        </tr>
+        <tr>
+          <td><a href="../members/#cmd-dispute-technical-error"><code>/dispute technical error</code></a></td>
+          <td>Report a battle issue. Include the video evidence link.</td>
+        </tr>
+        <tr>
+          <td><a href="../members/#cmd-dispute-coordination"><code>/dispute coordination</code></a></td>
+          <td>Report a scheduling or communication issue with both time zones.</td>
+        </tr>
+        <tr>
+          <td><a href="../members/#cmd-dispute-appeal"><code>/dispute appeal</code></a></td>
+          <td>Ask lead referees to review a previous ruling.</td>
+        </tr>
+        <tr>
+          <td><a href="../members/#cmd-feedback"><code>/feedback</code></a></td>
+          <td>Send a feedback forum post. The bot records the submitter in its logs.</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="command-group" aria-labelledby="tickets">
+      <h2 id="tickets">Modmail and private tickets</h2>
+      <div class="table-scroll" role="region" aria-labelledby="tickets" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+        <tr>
+          <td><a href="../modmail/#open-a-conversation"><code>/open</code></a></td>
+          <td>Open a staff thread for a member and optionally send the first DM.</td>
+        </tr>
+        <tr>
+          <td><a href="../modmail/#find-the-thread-and-read-the-evidence"><code>/list</code></a></td>
+          <td>Find the active thread linked to a member.</td>
+        </tr>
+        <tr>
+          <td><a href="../modmail/#reply-to-the-member"><code>/reply</code></a></td>
+          <td>DM the member a message, an attachment, or both from the linked thread.</td>
+        </tr>
+        <tr>
+          <td><a href="../modmail/#cmd-close"><code>/close</code></a></td>
+          <td>Archive the linked thread and attempt a closing DM.</td>
+        </tr>
+        <tr>
+          <td><a href="../modmail/#cmd-force-close"><code>/force-close</code></a></td>
+          <td>Archive the linked thread silently.</td>
+        </tr>
+        <tr>
+          <td><a href="../modmail/#private-discord-tickets"><code>/add_ticket_button</code></a></td>
+          <td>Post a Create Ticket panel for private conversations inside Discord threads.</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="command-group" aria-labelledby="rulings">
+      <h2 id="rulings">Rulings and staff messages</h2>
+      <div class="table-scroll" role="region" aria-labelledby="rulings" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+        <tr>
+          <td><a href="../staff/#cmd-template-defwin"><code>/template defwin</code></a></td>
+          <td>Draft a defensive win ruling for the specified game.</td>
+        </tr>
+        <tr>
+          <td><a href="../staff/#cmd-template-no-defwin"><code>/template no_defwin</code></a></td>
+          <td>Draft a ruling denying a defensive win.</td>
+        </tr>
+        <tr>
+          <td><a href="../staff/#cmd-template-rematch"><code>/template rematch</code></a></td>
+          <td>Draft instructions to replay a game.</td>
+        </tr>
+        <tr>
+          <td><a href="../staff/#cmd-template-no-rematch"><code>/template no_rematch</code></a></td>
+          <td>Draft a ruling denying a replay.</td>
+        </tr>
+        <tr>
+          <td><a href="../staff/#cmd-template-nocomms-warn"><code>/template nocomms warn</code></a></td>
+          <td>Draft a communications warning with a response deadline.</td>
+        </tr>
+        <tr>
+          <td><a href="../staff/#cmd-template-nocomms-penalty"><code>/template nocomms penalty</code></a></td>
+          <td>Draft a communications penalty and a deadline to finish.</td>
+        </tr>
+        <tr>
+          <td><a href="../staff/#cmd-template-noshow"><code>/template noshow</code></a></td>
+          <td>Draft a no-show ruling while the round is open.</td>
+        </tr>
+        <tr>
+          <td><a href="../staff/#cmd-template-noshow-after-round-ends"><code>/template noshow_after_round_ends</code></a></td>
+          <td>Draft a 3–0 no-show ruling after the round ends.</td>
+        </tr>
+        <tr>
+          <td><a href="../staff/#cmd-announce"><code>/announce</code></a></td>
+          <td>Publish a dispute ruling and mention both captains.</td>
+        </tr>
+        <tr>
+          <td><a href="../staff/#cmd-lead-announce"><code>/lead-announce</code></a></td>
+          <td>Publish the lead referee’s appeal ruling.</td>
+        </tr>
+        <tr>
+          <td><a href="../staff/#cmd-reply-announce"><code>/reply-announce</code></a></td>
+          <td>Attach a follow-up ruling to an existing channel message.</td>
+        </tr>
+        <tr>
+          <td><a href="../staff/#cmd-say"><code>/say</code></a></td>
+          <td>Send a message as the bot in a selected channel.</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="command-group" aria-labelledby="settings">
+      <h2 id="settings">Server and league settings</h2>
+      <div class="table-scroll" role="region" aria-labelledby="settings" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+        <tr>
+          <td><a href="../admin/#cmd-settings-admin-show"><code>/settings-admin-show</code></a></td>
+          <td>Inspect channels, roles, presence and admin access.</td>
+        </tr>
+        <tr>
+          <td><a href="../admin/#cmd-settings-admin-help"><code>/settings-admin-help</code></a></td>
+          <td>Look up what a setting controls and which value it expects.</td>
+        </tr>
+        <tr>
+          <td><a href="../admin/#cmd-settings-admin-update"><code>/settings-admin-update</code></a></td>
+          <td>Change a destination, role, bot admin or activity.</td>
+        </tr>
+        <tr>
+          <td><a href="../admin/#cmd-settings-league-show"><code>/settings-league-show</code></a></td>
+          <td>View the region, tier and team catalog.</td>
+        </tr>
+        <tr>
+          <td><a href="../admin/#cmd-settings-league-help"><code>/settings-league-help</code></a></td>
+          <td>Check how catalog entries relate to each other.</td>
+        </tr>
+        <tr>
+          <td><a href="../admin/#cmd-settings-league-update"><code>/settings-league-update</code></a></td>
+          <td>Add or remove a catalog entry, or move a team.</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="command-group" aria-labelledby="matches">
+      <h2 id="matches">Match operations and Worlds</h2>
+      <div class="table-scroll" role="region" aria-labelledby="matches" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+        <tr>
+          <td><a href="../staff/#cmd-ban"><code>/ban</code></a></td>
+          <td>Submit two team ban slots. A new submission replaces your open picks.</td>
+        </tr>
+        <tr>
+          <td><a href="../code-notes/#cmd-generate-rounds"><code>/generate_rounds</code></a></td>
+          <td>Create private threads for a regional round. Staff add the teams.</td>
+        </tr>
+        <tr>
+          <td><a href="../code-notes/#cmd-worlds"><code>/worlds</code></a></td>
+          <td>View qualified teams grouped by region.</td>
+        </tr>
+        <tr>
+          <td><a href="../code-notes/#cmd-worlds-admin-add"><code>/worlds_admin add</code></a></td>
+          <td>Record a Worlds qualification for one team.</td>
+        </tr>
+        <tr>
+          <td><a href="../code-notes/#cmd-worlds-admin-reset"><code>/worlds_admin reset</code></a></td>
+          <td>Clear all regional qualification lists immediately.</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="command-group" aria-labelledby="unavailable">
+      <h2 id="unavailable">Registered but unavailable</h2>
+      <div class="table-scroll" role="region" aria-labelledby="unavailable" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+        <tr>
+          <td><a href="../staff/#review-a-dispute"><code>/start_vote</code></a></td>
+          <td>The vote command cannot start a poll. Read how referees handle reactions.</td>
+        </tr>
+        <tr>
+          <td><a href="../code-notes/#cmd-brackets"><code>/brackets na</code></a></td>
+          <td>The command for North America fails to display the bracket links.</td>
+        </tr>
+        <tr>
+          <td><a href="../code-notes/#cmd-brackets"><code>/brackets emea</code></a></td>
+          <td>The command for EMEA fails to display the bracket links.</td>
+        </tr>
+        <tr>
+          <td><a href="../code-notes/#cmd-brackets"><code>/brackets latam</code></a></td>
+          <td>The command for Latin America fails to display the bracket links.</td>
+        </tr>
+        <tr>
+          <td><a href="../code-notes/#cmd-brackets"><code>/brackets apac</code></a></td>
+          <td>The command for Asia-Pacific fails to display the bracket links.</td>
+        </tr>
+        <tr>
+          <td><a href="../code-notes/#cmd-brackets"><code>/brackets worlds</code></a></td>
+          <td>The command for Worlds fails to display the bracket links.</td>
+        </tr>
+        <tr>
+          <td><a href="../code-notes/#cmd-manage-brackets"><code>/manage_brackets na</code></a></td>
+          <td>The North America management command has no connected handler.</td>
+        </tr>
+        <tr>
+          <td><a href="../code-notes/#cmd-manage-brackets"><code>/manage_brackets emea</code></a></td>
+          <td>The EMEA management command has no connected handler.</td>
+        </tr>
+        <tr>
+          <td><a href="../code-notes/#cmd-manage-brackets"><code>/manage_brackets latam</code></a></td>
+          <td>The Latin America management command has no connected handler.</td>
+        </tr>
+        <tr>
+          <td><a href="../code-notes/#cmd-manage-brackets"><code>/manage_brackets apac</code></a></td>
+          <td>The Asia-Pacific management command has no connected handler.</td>
+        </tr>
+        <tr>
+          <td><a href="../code-notes/#cmd-manage-brackets"><code>/manage_brackets worlds</code></a></td>
+          <td>The Worlds management command has no connected handler.</td>
+        </tr>
+        <tr>
+          <td><a href="../code-notes/#cmd-tournament-start"><code>/tournament start</code></a></td>
+          <td>Starting the configured brackets through Discord is disconnected.</td>
+        </tr>
+        <tr>
+          <td><a href="../code-notes/#cmd-tournament-progress"><code>/tournament progress</code></a></td>
+          <td>Advancing the configured brackets through Discord is disconnected.</td>
+        </tr>
+        <tr>
+          <td><a href="../code-notes/#cmd-tournament-edit"><code>/tournament edit</code></a></td>
+          <td>Changing tournament deadlines through Discord is disconnected.</td>
+        </tr>
+        <tr>
+          <td><a href="../code-notes/#cmd-team-ban-tools"><code>/lockban</code></a></td>
+          <td>Locking a batch of team ban submissions is disconnected.</td>
+        </tr>
+        <tr>
+          <td><a href="../code-notes/#cmd-team-ban-tools"><code>/viewban</code></a></td>
+          <td>Reviewing a user’s locked team ban entry is disconnected.</td>
+        </tr>
+        <tr>
+          <td><a href="../code-notes/#cmd-team-ban-tools"><code>/dumpban</code></a></td>
+          <td>Exporting the locked team ban batch is disconnected.</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap bar"><a href="../">Battle Frontier home</a><a href="#main">Back to top ↑</a></div></footer>
+<script>
+  const search = document.querySelector('.command-search');
+  const input = search.querySelector('input');
+  const status = search.querySelector('[role="status"]');
+  const groups = document.querySelectorAll('.command-group');
+
+  function filterCommands() {
+    const words = input.value.trim().toLowerCase().split(/\s+/);
+    let count = 0;
+    for (const group of groups) {
+      const heading = group.querySelector('h2');
+      let groupCount = 0;
+      for (const row of group.querySelectorAll('tbody tr')) {
+        const text = (heading.textContent + ' ' + row.textContent).toLowerCase();
+        const matches = words.every(word => text.includes(word));
+        row.hidden = !matches;
+        if (matches) groupCount++;
+      }
+      group.hidden = groupCount === 0;
+      document.querySelector('.contents a[href="#' + heading.id + '"]').parentElement.hidden = group.hidden;
+      count += groupCount;
+    }
+    if (input.value.trim() === '') {
+      status.textContent = '';
+    } else if (count === 0) {
+      status.textContent = 'No matching commands. Try another word or clear the search.';
+    } else {
+      status.textContent = count + (count === 1 ? ' command found.' : ' commands found.');
+    }
+  }
+
+  input.addEventListener('input', filterCommands);
+  window.addEventListener('pageshow', filterCommands);
+  search.hidden = false;
+</script>
+</body>
+</html>

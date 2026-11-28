@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="588pt" height="878pt" viewBox="0.00 0.00 588.37 877.68" role="img" aria-labelledby="title description">
+<!-- BattleFrontier BOT_DETAILS.md at e0694ef, DM modmail workflow. --><title id="title">DM modmail workflow</title><desc id="description">Members DM the bot or staff use /open. Existing links lead back to the same thread. A new thread gets two Action rows. Incoming DMs are relayed there. Staff can review, classify, and use /reply to send and log a DM. Closing archives the thread and removes the link. Close and /close attempt a closing DM. /force-close ends the relay silently.</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.84 861.84)">
+<title>Workflow</title>
+<polygon fill="#fffef9" stroke="transparent" points="-15.84,15.84 -15.84,-861.84 572.53,-861.84 572.53,15.84 -15.84,15.84"/>
+<!-- DM&#45;&gt;Linked -->
+<g id="edge1" class="edge">
+<title>DM-&gt;Linked</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M435,-809.91C435,-805.07 435,-799.57 435,-793.91"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="437.24,-793.62 435,-787.22 432.76,-793.62 437.24,-793.62"/>
+</g>
+<!-- Linked&#45;&gt;Received -->
+<g id="edge2" class="edge">
+<title>Linked-&gt;Received</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M438.65,-712.12C444.71,-652.48 456.74,-534.22 462.19,-480.59"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="464.44,-480.67 462.86,-474.07 459.98,-480.21 464.44,-480.67"/>
+<text text-anchor="middle" x="462" y="-595.9" font-family="DejaVu Sans, sans-serif" font-size="12.00" fill="#194c40">Yes</text>
+</g>
+<!-- Linked&#45;&gt;Create -->
+<g id="edge3" class="edge">
+<title>Linked-&gt;Create</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M396.44,-725.01C373.22,-711.17 343.67,-693.55 320.02,-679.45"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="321.09,-677.49 314.45,-676.13 318.8,-681.34 321.09,-677.49"/>
+<text text-anchor="middle" x="360.5" y="-690.4" font-family="DejaVu Sans, sans-serif" font-size="12.00" fill="#194c40">No</text>
+</g>
+<!-- Received&#45;&gt;Review -->
+<g id="edge11" class="edge">
+<title>Received-&gt;Review</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M404.87,-429.99C382.07,-422.02 356.25,-412.99 333.95,-405.2"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="334.54,-403.04 327.76,-403.04 333.06,-407.27 334.54,-403.04"/>
+</g>
+<!-- Create&#45;&gt;Actions -->
+<g id="edge7" class="edge">
+<title>Create-&gt;Actions</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M279,-631.92C279,-614.97 279,-591.03 279,-572.56"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="281.24,-572.43 279,-566.03 276.76,-572.43 281.24,-572.43"/>
+</g>
+<!-- Open&#45;&gt;Already -->
+<g id="edge4" class="edge">
+<title>Open-&gt;Already</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M216,-809.91C216,-805.07 216,-799.57 216,-793.91"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="218.24,-793.62 216,-787.22 213.76,-793.62 218.24,-793.62"/>
+</g>
+<!-- Already&#45;&gt;Create -->
+<g id="edge6" class="edge">
+<title>Already-&gt;Create</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M233.88,-721.6C242.34,-709.12 252.41,-694.25 260.9,-681.72"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="262.93,-682.71 264.67,-676.15 259.23,-680.2 262.93,-682.71"/>
+<text text-anchor="middle" x="265.5" y="-690.4" font-family="DejaVu Sans, sans-serif" font-size="12.00" fill="#194c40">No</text>
+</g>
+<!-- Already&#45;&gt;Reply -->
+<g id="edge5" class="edge">
+<title>Already-&gt;Reply</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M203.2,-718.41C191.72,-691.85 175,-653.2 163.83,-627.35"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="165.85,-626.38 161.25,-621.4 161.74,-628.16 165.85,-626.38"/>
+<text text-anchor="middle" x="205" y="-690.4" font-family="DejaVu Sans, sans-serif" font-size="12.00" fill="#194c40">Yes</text>
+</g>
+<!-- Reply&#45;&gt;Send -->
+<g id="edge15" class="edge">
+<title>Reply-&gt;Send</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M152.73,-576.71C153.64,-553.95 155.53,-516.85 159,-485 159.15,-483.59 159.32,-482.15 159.51,-480.7"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="161.74,-480.95 160.39,-474.31 157.3,-480.34 161.74,-480.95"/>
+</g>
+<!-- Actions&#45;&gt;Received -->
+<g id="edge8" class="edge">
+<title>Actions-&gt;Received</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M296.54,-521.95C308,-509.5 323.95,-494.37 341,-485 345.57,-482.49 363.42,-477.53 384.21,-472.25"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="384.79,-474.41 390.44,-470.67 383.69,-470.07 384.79,-474.41"/>
+<text text-anchor="middle" x="391" y="-494.9" font-family="DejaVu Sans, sans-serif" font-size="12.00" fill="#194c40">Member opened</text>
+</g>
+<!-- Actions&#45;&gt;Send -->
+<g id="edge9" class="edge">
+<title>Actions-&gt;Send</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M190.98,-525.64C184.25,-521.69 178.11,-516.87 173,-511 165.8,-502.72 163.07,-491.15 162.31,-480.52"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="164.55,-480.37 162.08,-474.06 160.07,-480.53 164.55,-480.37"/>
+<text text-anchor="middle" x="219.5" y="-501.4" font-family="DejaVu Sans, sans-serif" font-size="12.00" fill="#194c40">Staff supplied</text>
+<text text-anchor="middle" x="219.5" y="-488.4" font-family="DejaVu Sans, sans-serif" font-size="12.00" fill="#194c40">message or file</text>
+</g>
+<!-- Actions&#45;&gt;Review -->
+<g id="edge10" class="edge">
+<title>Actions-&gt;Review</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M279,-521.83C279,-492.72 279,-440.51 279,-409.99"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="281.24,-409.86 279,-403.46 276.76,-409.86 281.24,-409.86"/>
+<text text-anchor="middle" x="326" y="-455.4" font-family="DejaVu Sans, sans-serif" font-size="12.00" fill="#194c40">Staff opened</text>
+<text text-anchor="middle" x="326" y="-442.4" font-family="DejaVu Sans, sans-serif" font-size="12.00" fill="#194c40">without content</text>
+</g>
+<!-- Send&#45;&gt;Review -->
+<g id="edge16" class="edge">
+<title>Send-&gt;Review</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M201.34,-429.9C214.77,-422.31 229.87,-413.77 243.17,-406.25"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="244.28,-408.2 248.75,-403.1 242.07,-404.3 244.28,-408.2"/>
+</g>
+<!-- Review&#45;&gt;Reply -->
+<g id="edge14" class="edge">
+<title>Review-&gt;Reply</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M358.79,-388C429.13,-391.65 524.06,-401.83 548,-430 560.66,-444.9 558.07,-457.24 548,-474 503.15,-548.65 457.78,-538.97 375,-566 326.81,-581.74 270.24,-589.74 226.14,-593.81"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="225.91,-591.58 219.73,-594.38 226.3,-596.05 225.91,-591.58"/>
+</g>
+<!-- Review&#45;&gt;Tag -->
+<g id="edge12" class="edge">
+<title>Review:w-&gt;Tag:e</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M199.5,-385C187.05,-385 182.41,-385 172.53,-385"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="172.4,-382.76 166,-385 172.4,-387.24 172.4,-382.76"/>
+</g>
+<!-- Review&#45;&gt;Close -->
+<g id="edge17" class="edge">
+<title>Review-&gt;Close</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M279,-366.92C279,-360.83 279,-353.79 279,-347.02"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="281.24,-346.78 279,-340.38 276.76,-346.78 281.24,-346.78"/>
+</g>
+<!-- Tag&#45;&gt;Review -->
+<g id="edge13" class="edge">
+<title>Tag:s-&gt;Review:sw</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M83,-362C83,-337.7 168.23,-346.77 195.6,-362.98"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="194.53,-364.97 201,-367 197.21,-361.38 194.53,-364.97"/>
+</g>
+<!-- Close&#45;&gt;Archive -->
+<g id="edge18" class="edge">
+<title>Close-&gt;Archive</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M279,-295.72C279,-290.61 279,-285.09 279,-279.74"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="281.24,-279.51 279,-273.11 276.76,-279.51 281.24,-279.51"/>
+</g>
+<!-- Archive&#45;&gt;Notice -->
+<g id="edge19" class="edge">
+<title>Archive-&gt;Notice</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M279,-228.72C279,-223.73 279,-218.24 279,-212.67"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="281.24,-212.51 279,-206.11 276.76,-212.51 281.24,-212.51"/>
+</g>
+<!-- Notice&#45;&gt;ClosingDM -->
+<g id="edge20" class="edge">
+<title>Notice-&gt;ClosingDM</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M252.14,-142.97C245.42,-135.82 238.78,-127.58 234,-119 231,-113.61 228.79,-107.36 227.17,-101.39"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="229.32,-100.76 225.63,-95.07 224.97,-101.82 229.32,-100.76"/>
+<text text-anchor="middle" x="278" y="-109.4" font-family="DejaVu Sans, sans-serif" font-size="12.00" fill="#194c40">Close or /close</text>
+</g>
+<!-- Notice&#45;&gt;Done -->
+<g id="edge21" class="edge">
+<title>Notice-&gt;Done</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M306.38,-143.25C312.72,-136.16 318.6,-127.88 322,-119 332.35,-91.94 314.88,-61.43 299.2,-41.3"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="300.83,-39.74 295.07,-36.17 297.34,-42.56 300.83,-39.74"/>
+<text text-anchor="middle" x="359" y="-73.9" font-family="DejaVu Sans, sans-serif" font-size="12.00" fill="#194c40">/force-close</text>
+</g>
+<!-- ClosingDM&#45;&gt;Done -->
+<g id="edge22" class="edge">
+<title>ClosingDM-&gt;Done</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M239.8,-58.9C245.34,-53.26 251.58,-46.91 257.42,-40.97"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="259.32,-42.23 262.21,-36.09 256.13,-39.09 259.32,-42.23"/>
+</g>
+<!-- DM -->
+<g id="node1" class="node">
+<title>DM</title>
+<path fill="#123f3b" stroke="#123f3b" stroke-width="1.15" d="M506,-846C506,-846 364,-846 364,-846 358,-846 352,-840 352,-834 352,-834 352,-822 352,-822 352,-816 358,-810 364,-810 364,-810 506,-810 506,-810 512,-810 518,-816 518,-822 518,-822 518,-834 518,-834 518,-840 512,-846 506,-846"/>
+<text text-anchor="middle" x="435" y="-824.3" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#ffffff">Member DMs the bot</text>
+</g>
+<!-- Linked -->
+<g id="node2" class="node">
+<title>Linked</title>
+<polygon fill="#e0edd4" stroke="#8ca473" stroke-width="1.15" points="435,-787 333,-749 435,-711 537,-749 435,-787"/>
+<text text-anchor="middle" x="435" y="-752.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Active thread</text>
+<text text-anchor="middle" x="435" y="-737.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">link?</text>
+</g>
+<!-- Received -->
+<g id="node3" class="node">
+<title>Received</title>
+<path fill="#f0f5ee" stroke="#8ca799" stroke-width="1.15" d="M527.5,-474C527.5,-474 402.5,-474 402.5,-474 396.5,-474 390.5,-468 390.5,-462 390.5,-462 390.5,-442 390.5,-442 390.5,-436 396.5,-430 402.5,-430 402.5,-430 527.5,-430 527.5,-430 533.5,-430 539.5,-436 539.5,-442 539.5,-442 539.5,-462 539.5,-462 539.5,-468 533.5,-474 527.5,-474"/>
+<text text-anchor="middle" x="465" y="-455.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Relay DM to linked</text>
+<text text-anchor="middle" x="465" y="-440.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">thread</text>
+</g>
+<!-- Create -->
+<g id="node4" class="node">
+<title>Create</title>
+<path fill="#f0f5ee" stroke="#8ca799" stroke-width="1.15" d="M333,-676C333,-676 225,-676 225,-676 219,-676 213,-670 213,-664 213,-664 213,-644 213,-644 213,-638 219,-632 225,-632 225,-632 333,-632 333,-632 339,-632 345,-638 345,-644 345,-644 345,-664 345,-664 345,-670 339,-676 333,-676"/>
+<text text-anchor="middle" x="279" y="-657.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Create thread in</text>
+<text text-anchor="middle" x="279" y="-642.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Modmail parent</text>
+</g>
+<!-- Open -->
+<g id="node5" class="node">
+<title>Open</title>
+<path fill="#123f3b" stroke="#123f3b" stroke-width="1.15" d="M270,-846C270,-846 162,-846 162,-846 156,-846 150,-840 150,-834 150,-834 150,-822 150,-822 150,-816 156,-810 162,-810 162,-810 270,-810 270,-810 276,-810 282,-816 282,-822 282,-822 282,-834 282,-834 282,-840 276,-846 270,-846"/>
+<text text-anchor="middle" x="216" y="-824.3" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#ffffff">Staff runs /open</text>
+</g>
+<!-- Already -->
+<g id="node6" class="node">
+<title>Already</title>
+<polygon fill="#e0edd4" stroke="#8ca473" stroke-width="1.15" points="216,-787 153,-749 216,-711 279,-749 216,-787"/>
+<text text-anchor="middle" x="216" y="-752.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Already</text>
+<text text-anchor="middle" x="216" y="-737.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">linked?</text>
+</g>
+<!-- Reply -->
+<g id="node7" class="node">
+<title>Reply</title>
+<path fill="#f0f5ee" stroke="#8ca799" stroke-width="1.15" d="M207.5,-621C207.5,-621 96.5,-621 96.5,-621 90.5,-621 84.5,-615 84.5,-609 84.5,-609 84.5,-589 84.5,-589 84.5,-583 90.5,-577 96.5,-577 96.5,-577 207.5,-577 207.5,-577 213.5,-577 219.5,-583 219.5,-589 219.5,-589 219.5,-609 219.5,-609 219.5,-615 213.5,-621 207.5,-621"/>
+<text text-anchor="middle" x="152" y="-602.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Use /reply in the</text>
+<text text-anchor="middle" x="152" y="-587.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">linked thread</text>
+</g>
+<!-- Actions -->
+<g id="node8" class="node">
+<title>Actions</title>
+<path fill="#f0f5ee" stroke="#8ca799" stroke-width="1.15" d="M355,-566C355,-566 203,-566 203,-566 197,-566 191,-560 191,-554 191,-554 191,-534 191,-534 191,-528 197,-522 203,-522 203,-522 355,-522 355,-522 361,-522 367,-528 367,-534 367,-534 367,-554 367,-554 367,-560 361,-566 355,-566"/>
+<text text-anchor="middle" x="279" y="-547.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Post ticket header and</text>
+<text text-anchor="middle" x="279" y="-532.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">two Action rows</text>
+</g>
+<!-- Send -->
+<g id="node9" class="node">
+<title>Send</title>
+<path fill="#f0f5ee" stroke="#8ca799" stroke-width="1.15" d="M233,-474C233,-474 95,-474 95,-474 89,-474 83,-468 83,-462 83,-462 83,-442 83,-442 83,-436 89,-430 95,-430 95,-430 233,-430 233,-430 239,-430 245,-436 245,-442 245,-442 245,-462 245,-462 245,-468 239,-474 233,-474"/>
+<text text-anchor="middle" x="164" y="-455.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">DM member and log</text>
+<text text-anchor="middle" x="164" y="-440.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">delivery</text>
+</g>
+<!-- Review -->
+<g id="node10" class="node">
+<title>Review</title>
+<path fill="#f0f5ee" stroke="#8ca799" stroke-width="1.15" d="M346.5,-403C346.5,-403 211.5,-403 211.5,-403 205.5,-403 199.5,-397 199.5,-391 199.5,-391 199.5,-379 199.5,-379 199.5,-373 205.5,-367 211.5,-367 211.5,-367 346.5,-367 346.5,-367 352.5,-367 358.5,-373 358.5,-379 358.5,-379 358.5,-391 358.5,-391 358.5,-397 352.5,-403 346.5,-403"/>
+<text text-anchor="middle" x="279" y="-381.3" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Staff reviews thread</text>
+</g>
+<!-- Tag -->
+<g id="node11" class="node">
+<title>Tag</title>
+<path fill="#f0f5ee" stroke="#8ca799" stroke-width="1.15" d="M154,-407C154,-407 12,-407 12,-407 6,-407 0,-401 0,-395 0,-395 0,-375 0,-375 0,-369 6,-363 12,-363 12,-363 154,-363 154,-363 160,-363 166,-369 166,-375 166,-375 166,-395 166,-395 166,-401 160,-407 154,-407"/>
+<text text-anchor="middle" x="83" y="-388.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Classify and</text>
+<text text-anchor="middle" x="83" y="-373.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">optionally ping a role</text>
+</g>
+<!-- Close -->
+<g id="node12" class="node">
+<title>Close</title>
+<path fill="#f0f5ee" stroke="#8ca799" stroke-width="1.15" d="M332,-340C332,-340 226,-340 226,-340 220,-340 214,-334 214,-328 214,-328 214,-308 214,-308 214,-302 220,-296 226,-296 226,-296 332,-296 332,-296 338,-296 344,-302 344,-308 344,-308 344,-328 344,-328 344,-334 338,-340 332,-340"/>
+<text text-anchor="middle" x="279" y="-321.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Close, /close, or</text>
+<text text-anchor="middle" x="279" y="-306.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">/force-close</text>
+</g>
+<!-- Archive -->
+<g id="node13" class="node">
+<title>Archive</title>
+<path fill="#f0f5ee" stroke="#8ca799" stroke-width="1.15" d="M346.5,-273C346.5,-273 211.5,-273 211.5,-273 205.5,-273 199.5,-267 199.5,-261 199.5,-261 199.5,-241 199.5,-241 199.5,-235 205.5,-229 211.5,-229 211.5,-229 346.5,-229 346.5,-229 352.5,-229 358.5,-235 358.5,-241 358.5,-241 358.5,-261 358.5,-261 358.5,-267 352.5,-273 346.5,-273"/>
+<text text-anchor="middle" x="279" y="-254.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Archive and remove</text>
+<text text-anchor="middle" x="279" y="-239.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">active link</text>
+</g>
+<!-- Notice -->
+<g id="node14" class="node">
+<title>Notice</title>
+<polygon fill="#e0edd4" stroke="#8ca473" stroke-width="1.15" points="279,-206 202,-168 279,-130 356,-168 279,-206"/>
+<text text-anchor="middle" x="279" y="-171.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Notify</text>
+<text text-anchor="middle" x="279" y="-156.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">member?</text>
+</g>
+<!-- ClosingDM -->
+<g id="node15" class="node">
+<title>ClosingDM</title>
+<path fill="#f0f5ee" stroke="#8ca799" stroke-width="1.15" d="M289,-95C289,-95 157,-95 157,-95 151,-95 145,-89 145,-83 145,-83 145,-71 145,-71 145,-65 151,-59 157,-59 157,-59 289,-59 289,-59 295,-59 301,-65 301,-71 301,-71 301,-83 301,-83 301,-89 295,-95 289,-95"/>
+<text text-anchor="middle" x="223" y="-73.3" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Attempt closing DM</text>
+</g>
+<!-- Done -->
+<g id="node16" class="node">
+<title>Done</title>
+<path fill="#d7f487" stroke="#88a84c" stroke-width="1.15" d="M295.5,-36C295.5,-36 262.5,-36 262.5,-36 256.5,-36 250.5,-30 250.5,-24 250.5,-24 250.5,-12 250.5,-12 250.5,-6 256.5,0 262.5,0 262.5,0 295.5,0 295.5,0 301.5,0 307.5,-6 307.5,-12 307.5,-12 307.5,-24 307.5,-24 307.5,-30 301.5,-36 295.5,-36"/>
+<text text-anchor="middle" x="279" y="-14.3" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Done</text>
+</g>
+</g>
+</svg>

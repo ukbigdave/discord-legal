@@ -11,7 +11,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap bar">
   <a class="brand" href="../"><span class="mark" aria-hidden="true">BF</span>Battle Frontier</a>
-  <nav aria-label="Handbook"><a href="../#guides">Guides</a><a href="../modmail/">Modmail</a><a href="../tech/">Technical</a></nav>
+  <nav aria-label="Handbook"><a href="../#guides">Guides</a><a href="../modmail/">Modmail</a><a href="../tech/">Technical</a><a href="../commands/">Command index</a></nav>
 </div></header>
 <main class="wrap inside" id="main">
 <a class="back" href="../">← Handbook home</a>
@@ -23,6 +23,7 @@
 <li><a href="#reply-to-the-member">Reply to the member</a></li>
 <li><a href="#buttons-at-the-top-of-modmail">Buttons at the top of modmail</a></li>
 <li><a href="#close-or-reopen-a-conversation">Close or reopen a conversation</a></li>
+<li><a href="#modmail-flowchart">Modmail flowchart</a></li>
 <li><a href="#private-discord-tickets">Private Discord tickets</a></li>
 </ul></nav>
 <article><h2 id="open-a-conversation">Open a conversation</h2>
@@ -127,17 +128,22 @@
 <td>Red <strong>Close</strong> button</td>
 <td>The default <strong>Ticket closed!</strong> DM.</td>
 </tr>
-<tr class="even">
+<tr id="cmd-close" class="even">
 <td><code>/close</code></td>
 <td>The default closing DM, or your own closing text in the optional <code>message</code> field.</td>
 </tr>
-<tr class="odd">
+<tr id="cmd-force-close" class="odd">
 <td><code>/force-close</code></td>
 <td>No closing DM. Use this for silent closure.</td>
 </tr>
 </tbody>
 </table></div>
 <p>Each action posts <strong>Thread closed!</strong>, archives the thread and removes its active link. If the closing DM fails, the ticket is already closed. A later DM starts a fresh thread. Discord’s one-week auto-archive alone leaves the link active. Use a bot close action to end the relay.</p>
+<h2 id="modmail-flowchart">Modmail flowchart</h2>
+<figure class="flowchart">
+  <img width="784" height="1170" src="../diagrams/modmail.svg" alt="A member DM or staff /open starts the flow. Staff review, tag and reply in a linked thread, then close it with or without a final DM." loading="lazy">
+  <figcaption><a href="../diagrams/modmail.svg">Open the full-size modmail flowchart</a></figcaption>
+</figure>
 <h2 id="private-discord-tickets">Private Discord tickets</h2>
 <p>The <strong>Create Ticket</strong> panel opens a separate private Discord thread. Post the panel with <code>/add_ticket_button</code> in a text channel that supports private threads. Check who can use the command in Discord’s integration settings. The command has no built-in staff check.</p>
 <ol type="1">

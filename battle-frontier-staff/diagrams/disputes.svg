@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="357pt" height="775pt" viewBox="0.00 0.00 357.18 774.68" role="img" aria-labelledby="title description">
+<!-- BattleFrontier BOT_DETAILS.md at e0694ef, Dispute review workflow. --><title id="title">Dispute review workflow</title><desc id="description">A member submits a dispute and the bot opens a dispute thread, confirms by DM, posts the evidence, and alerts the configured role. Further evidence sent by DM reaches modmail for staff to match to the case. Referees review and optionally discuss or react. At six reactions the bot prompts staff. Referees draft and manually publish a ruling.</desc><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.84 758.84)">
+<title>Workflow</title>
+<polygon fill="#fffef9" stroke="transparent" points="-15.84,15.84 -15.84,-758.84 341.34,-758.84 341.34,15.84 -15.84,15.84"/>
+<!-- Submit&#45;&gt;Thread -->
+<g id="edge1" class="edge">
+<title>Submit-&gt;Thread</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M162.5,-683.83C162.5,-678.92 162.5,-673.81 162.5,-668.92"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="164.74,-668.81 162.5,-662.41 160.26,-668.81 164.74,-668.81"/>
+</g>
+<!-- Thread&#45;&gt;DM -->
+<g id="edge2" class="edge">
+<title>Thread-&gt;DM</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M162.5,-617.93C162.5,-613.13 162.5,-607.89 162.5,-602.67"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="164.74,-602.5 162.5,-596.1 160.26,-602.5 164.74,-602.5"/>
+</g>
+<!-- DM&#45;&gt;Post -->
+<g id="edge3" class="edge">
+<title>DM-&gt;Post</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M131.81,-536.98C125.75,-531.34 119.34,-525.39 113.13,-519.61"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="114.64,-517.96 108.43,-515.24 111.59,-521.24 114.64,-517.96"/>
+</g>
+<!-- DM&#45;&gt;More -->
+<g id="edge6" class="edge">
+<title>DM-&gt;More</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M193.19,-536.98C201.85,-528.93 211.23,-520.21 219.71,-512.33"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="221.7,-513.54 224.86,-507.54 218.65,-510.26 221.7,-513.54"/>
+</g>
+<!-- Post&#45;&gt;Role -->
+<g id="edge4" class="edge">
+<title>Post-&gt;Role</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M77.5,-455.7C77.5,-450.86 77.5,-445.75 77.5,-440.65"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="79.74,-440.62 77.5,-434.22 75.26,-440.62 79.74,-440.62"/>
+</g>
+<!-- Role&#45;&gt;Review -->
+<g id="edge5" class="edge">
+<title>Role-&gt;Review</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M116.52,-359.74C122.65,-354.03 128.89,-348.24 134.7,-342.83"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="136.32,-344.39 139.48,-338.39 133.27,-341.11 136.32,-344.39"/>
+</g>
+<!-- Review&#45;&gt;Vote -->
+<g id="edge9" class="edge">
+<title>Review-&gt;Vote</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M149.54,-293.93C146.38,-288.81 142.92,-283.19 139.5,-277.63"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="141.36,-276.38 136.1,-272.1 137.55,-278.72 141.36,-276.38"/>
+</g>
+<!-- Review&#45;&gt;Draft -->
+<g id="edge11" class="edge">
+<title>Review-&gt;Draft</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M177.97,-293.99C182.3,-287.26 186.6,-279.57 189.5,-272 209.5,-219.8 224.59,-198.77 203.5,-147 201.02,-140.91 197.22,-135.22 192.89,-130.09"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="194.38,-128.39 188.42,-125.16 191.06,-131.4 194.38,-128.39"/>
+</g>
+<!-- More&#45;&gt;Modmail -->
+<g id="edge7" class="edge">
+<title>More-&gt;Modmail</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M247.75,-463.12C247.85,-454.09 247.98,-443.34 248.09,-433.19"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="250.33,-433.07 248.17,-426.64 245.85,-433.02 250.33,-433.07"/>
+</g>
+<!-- Modmail&#45;&gt;Review -->
+<g id="edge8" class="edge">
+<title>Modmail-&gt;Review</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M217.45,-367.48C208.52,-359.28 198.84,-350.38 190.13,-342.38"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="191.63,-340.72 185.41,-338.04 188.6,-344.02 191.63,-340.72"/>
+</g>
+<!-- Vote&#45;&gt;Threshold -->
+<g id="edge10" class="edge">
+<title>Vote-&gt;Threshold</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M112.49,-212.83C111.45,-207.92 110.38,-202.81 109.36,-197.92"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="111.5,-197.21 107.99,-191.41 107.11,-198.13 111.5,-197.21"/>
+</g>
+<!-- Threshold&#45;&gt;Draft -->
+<g id="edge12" class="edge">
+<title>Threshold-&gt;Draft</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M122.81,-146.69C127.66,-141.34 132.91,-135.55 137.93,-130"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="139.83,-131.25 142.47,-125 136.51,-128.24 139.83,-131.25"/>
+</g>
+<!-- Draft&#45;&gt;Publish -->
+<g id="edge13" class="edge">
+<title>Draft-&gt;Publish</title>
+<path fill="none" stroke="#477467" stroke-width="1.35" d="M161.5,-80.93C161.5,-76.13 161.5,-70.89 161.5,-65.67"/>
+<polygon fill="#477467" stroke="#477467" stroke-width="1.35" points="163.74,-65.5 161.5,-59.1 159.26,-65.5 163.74,-65.5"/>
+</g>
+<!-- Submit -->
+<g id="node1" class="node">
+<title>Submit</title>
+<path fill="#123f3b" stroke="#123f3b" stroke-width="1.15" d="M226,-743C226,-743 99,-743 99,-743 93,-743 87,-737 87,-731 87,-731 87,-696 87,-696 87,-690 93,-684 99,-684 99,-684 226,-684 226,-684 232,-684 238,-690 238,-696 238,-696 238,-731 238,-731 238,-737 232,-743 226,-743"/>
+<text text-anchor="middle" x="162.5" y="-724.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#ffffff">Member chooses a</text>
+<text text-anchor="middle" x="162.5" y="-709.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#ffffff">/dispute path and</text>
+<text text-anchor="middle" x="162.5" y="-694.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#ffffff">attaches evidence</text>
+</g>
+<!-- Thread -->
+<g id="node2" class="node">
+<title>Thread</title>
+<path fill="#f0f5ee" stroke="#8ca799" stroke-width="1.15" d="M216.5,-662C216.5,-662 108.5,-662 108.5,-662 102.5,-662 96.5,-656 96.5,-650 96.5,-650 96.5,-630 96.5,-630 96.5,-624 102.5,-618 108.5,-618 108.5,-618 216.5,-618 216.5,-618 222.5,-618 228.5,-624 228.5,-630 228.5,-630 228.5,-650 228.5,-650 228.5,-656 222.5,-662 216.5,-662"/>
+<text text-anchor="middle" x="162.5" y="-643.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Create thread in</text>
+<text text-anchor="middle" x="162.5" y="-628.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Disputes parent</text>
+</g>
+<!-- DM -->
+<g id="node3" class="node">
+<title>DM</title>
+<path fill="#f0f5ee" stroke="#8ca799" stroke-width="1.15" d="M220,-596C220,-596 105,-596 105,-596 99,-596 93,-590 93,-584 93,-584 93,-549 93,-549 93,-543 99,-537 105,-537 105,-537 220,-537 220,-537 226,-537 232,-543 232,-549 232,-549 232,-584 232,-584 232,-590 226,-596 220,-596"/>
+<text text-anchor="middle" x="162.5" y="-577.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">DM confirmation,</text>
+<text text-anchor="middle" x="162.5" y="-562.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">details, and both</text>
+<text text-anchor="middle" x="162.5" y="-547.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">screenshots</text>
+</g>
+<!-- Post -->
+<g id="node4" class="node">
+<title>Post</title>
+<path fill="#f0f5ee" stroke="#8ca799" stroke-width="1.15" d="M139.5,-515C139.5,-515 15.5,-515 15.5,-515 9.5,-515 3.5,-509 3.5,-503 3.5,-503 3.5,-468 3.5,-468 3.5,-462 9.5,-456 15.5,-456 15.5,-456 139.5,-456 139.5,-456 145.5,-456 151.5,-462 151.5,-468 151.5,-468 151.5,-503 151.5,-503 151.5,-509 145.5,-515 139.5,-515"/>
+<text text-anchor="middle" x="77.5" y="-496.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Post details and</text>
+<text text-anchor="middle" x="77.5" y="-481.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">screenshots in the</text>
+<text text-anchor="middle" x="77.5" y="-466.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">thread</text>
+</g>
+<!-- Role -->
+<g id="node5" class="node">
+<title>Role</title>
+<path fill="#f0f5ee" stroke="#8ca799" stroke-width="1.15" d="M143,-434C143,-434 12,-434 12,-434 6,-434 0,-428 0,-422 0,-422 0,-372 0,-372 0,-366 6,-360 12,-360 12,-360 143,-360 143,-360 149,-360 155,-366 155,-372 155,-372 155,-422 155,-422 155,-428 149,-434 143,-434"/>
+<text text-anchor="middle" x="77.5" y="-415.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Mention configured</text>
+<text text-anchor="middle" x="77.5" y="-400.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">dispute role and</text>
+<text text-anchor="middle" x="77.5" y="-385.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">optionally log</text>
+<text text-anchor="middle" x="77.5" y="-370.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">submission</text>
+</g>
+<!-- Review -->
+<g id="node6" class="node">
+<title>Review</title>
+<path fill="#f0f5ee" stroke="#8ca799" stroke-width="1.15" d="M229,-338C229,-338 96,-338 96,-338 90,-338 84,-332 84,-326 84,-326 84,-306 84,-306 84,-300 90,-294 96,-294 96,-294 229,-294 229,-294 235,-294 241,-300 241,-306 241,-306 241,-326 241,-326 241,-332 235,-338 229,-338"/>
+<text text-anchor="middle" x="162.5" y="-319.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Referees review the</text>
+<text text-anchor="middle" x="162.5" y="-304.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">dispute</text>
+</g>
+<!-- More -->
+<g id="node7" class="node">
+<title>More</title>
+<path fill="#f0f5ee" stroke="#8ca799" stroke-width="1.15" d="M313.5,-507.5C313.5,-507.5 181.5,-507.5 181.5,-507.5 175.5,-507.5 169.5,-501.5 169.5,-495.5 169.5,-495.5 169.5,-475.5 169.5,-475.5 169.5,-469.5 175.5,-463.5 181.5,-463.5 181.5,-463.5 313.5,-463.5 313.5,-463.5 319.5,-463.5 325.5,-469.5 325.5,-475.5 325.5,-475.5 325.5,-495.5 325.5,-495.5 325.5,-501.5 319.5,-507.5 313.5,-507.5"/>
+<text text-anchor="middle" x="247.5" y="-489.3" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Additional evidence</text>
+<text text-anchor="middle" x="247.5" y="-474.3" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">sent by DM</text>
+</g>
+<!-- Modmail -->
+<g id="node8" class="node">
+<title>Modmail</title>
+<path fill="#f0f5ee" stroke="#8ca799" stroke-width="1.15" d="M313,-426.5C313,-426.5 184,-426.5 184,-426.5 178,-426.5 172,-420.5 172,-414.5 172,-414.5 172,-379.5 172,-379.5 172,-373.5 178,-367.5 184,-367.5 184,-367.5 313,-367.5 313,-367.5 319,-367.5 325,-373.5 325,-379.5 325,-379.5 325,-414.5 325,-414.5 325,-420.5 319,-426.5 313,-426.5"/>
+<text text-anchor="middle" x="248.5" y="-408.3" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Modmail thread for</text>
+<text text-anchor="middle" x="248.5" y="-393.3" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">staff to match to</text>
+<text text-anchor="middle" x="248.5" y="-378.3" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">dispute</text>
+</g>
+<!-- Vote -->
+<g id="node9" class="node">
+<title>Vote</title>
+<path fill="#f0f5ee" stroke="#8ca799" stroke-width="1.15" d="M168.5,-272C168.5,-272 68.5,-272 68.5,-272 62.5,-272 56.5,-266 56.5,-260 56.5,-260 56.5,-225 56.5,-225 56.5,-219 62.5,-213 68.5,-213 68.5,-213 168.5,-213 168.5,-213 174.5,-213 180.5,-219 180.5,-225 180.5,-225 180.5,-260 180.5,-260 180.5,-266 174.5,-272 168.5,-272"/>
+<text text-anchor="middle" x="118.5" y="-253.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Optional staff</text>
+<text text-anchor="middle" x="118.5" y="-238.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">discussion and</text>
+<text text-anchor="middle" x="118.5" y="-223.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">reactions</text>
+</g>
+<!-- Threshold -->
+<g id="node10" class="node">
+<title>Threshold</title>
+<path fill="#f0f5ee" stroke="#8ca799" stroke-width="1.15" d="M182.5,-191C182.5,-191 24.5,-191 24.5,-191 18.5,-191 12.5,-185 12.5,-179 12.5,-179 12.5,-159 12.5,-159 12.5,-153 18.5,-147 24.5,-147 24.5,-147 182.5,-147 182.5,-147 188.5,-147 194.5,-153 194.5,-159 194.5,-159 194.5,-179 194.5,-179 194.5,-185 188.5,-191 182.5,-191"/>
+<text text-anchor="middle" x="103.5" y="-172.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Reaction count reaches</text>
+<text text-anchor="middle" x="103.5" y="-157.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">six and prompts staff</text>
+</g>
+<!-- Draft -->
+<g id="node11" class="node">
+<title>Draft</title>
+<path fill="#f0f5ee" stroke="#8ca799" stroke-width="1.15" d="M216.5,-125C216.5,-125 106.5,-125 106.5,-125 100.5,-125 94.5,-119 94.5,-113 94.5,-113 94.5,-93 94.5,-93 94.5,-87 100.5,-81 106.5,-81 106.5,-81 216.5,-81 216.5,-81 222.5,-81 228.5,-87 228.5,-93 228.5,-93 228.5,-113 228.5,-113 228.5,-119 222.5,-125 216.5,-125"/>
+<text text-anchor="middle" x="161.5" y="-106.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Draft ruling with</text>
+<text text-anchor="middle" x="161.5" y="-91.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">/template</text>
+</g>
+<!-- Publish -->
+<g id="node12" class="node">
+<title>Publish</title>
+<path fill="#d7f487" stroke="#88a84c" stroke-width="1.15" d="M240.5,-59C240.5,-59 82.5,-59 82.5,-59 76.5,-59 70.5,-53 70.5,-47 70.5,-47 70.5,-12 70.5,-12 70.5,-6 76.5,0 82.5,0 82.5,0 240.5,0 240.5,0 246.5,0 252.5,-6 252.5,-12 252.5,-12 252.5,-47 252.5,-47 252.5,-53 246.5,-59 240.5,-59"/>
+<text text-anchor="middle" x="161.5" y="-40.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">Publish manually using</text>
+<text text-anchor="middle" x="161.5" y="-25.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">a staff announcement</text>
+<text text-anchor="middle" x="161.5" y="-10.8" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#122e30">command</text>
+</g>
+</g>
+</svg>

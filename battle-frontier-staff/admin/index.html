@@ -11,7 +11,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap bar">
   <a class="brand" href="../"><span class="mark" aria-hidden="true">BF</span>Battle Frontier</a>
-  <nav aria-label="Handbook"><a href="../#guides">Guides</a><a href="../modmail/">Modmail</a><a href="../tech/">Technical</a></nav>
+  <nav aria-label="Handbook"><a href="../#guides">Guides</a><a href="../modmail/">Modmail</a><a href="../tech/">Technical</a><a href="../commands/">Command index</a></nav>
 </div></header>
 <main class="wrap inside" id="main">
 <a class="back" href="../">← Handbook home</a>
@@ -64,37 +64,37 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr id="cmd-help" class="odd">
 <td><code>/help</code></td>
 <td>None</td>
 <td>Private general help. Adds admin settings help for bot admins and modmail help for staff. The modmail section includes lead announcements only where lead access also passes. This is a curated summary of features.</td>
 </tr>
-<tr class="even">
+<tr id="cmd-settings-admin-show" class="even">
 <td><code>/settings-admin-show</code></td>
 <td>None</td>
 <td>Privately shows channels, roles, admin access, presence, server and app IDs, and whether credentials are set.</td>
 </tr>
-<tr class="odd">
+<tr id="cmd-settings-admin-help" class="odd">
 <td><code>/settings-admin-help</code></td>
 <td>Optional <code>setting</code></td>
 <td>Explains one setting or all settings, including which values to supply.</td>
 </tr>
-<tr class="even">
+<tr id="cmd-settings-admin-update" class="even">
 <td><code>/settings-admin-update</code></td>
 <td>Required <code>setting</code>. Optional <code>value</code> (channel), <code>role</code>, <code>text</code>, <code>user</code>, <code>user-action</code>, <code>role-action</code></td>
 <td>Validates the supplied Discord object or text against the chosen setting. Saves to <code>config/config.json</code> and confirms privately. See the update branches below.</td>
 </tr>
-<tr class="odd">
+<tr id="cmd-settings-league-show" class="odd">
 <td><code>/settings-league-show</code></td>
 <td>Optional <code>setting</code> (region, tier, team)</td>
 <td>Privately lists the selected catalog or all three catalogs. Teams show region, tier, and any associated Discord role.</td>
 </tr>
-<tr class="even">
+<tr id="cmd-settings-league-help" class="even">
 <td><code>/settings-league-help</code></td>
 <td>Optional <code>setting</code></td>
 <td>Explains the selected catalog or all catalogs and their dependencies.</td>
 </tr>
-<tr class="odd">
+<tr id="cmd-settings-league-update" class="odd">
 <td><code>/settings-league-update</code></td>
 <td>Required <code>setting</code>, <code>action</code> (Add, Remove, Move team), <code>name</code>. Optional <code>region</code>, <code>tier</code> depending on action.</td>
 <td>Applies the catalog change and replies privately. See the catalog branches below.</td>
