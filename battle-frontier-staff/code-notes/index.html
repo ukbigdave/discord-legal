@@ -4,137 +4,117 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Code Issues &amp; Notes | Battle Frontier Discord Bot</title>
+  <title>Feature status · Battle Frontier</title>
   <link rel="stylesheet" href="../guide.css">
 </head>
 <body>
-<main>
-<nav aria-label="Guide navigation">
-  <a href="../">Battle Frontier home</a>
-</nav>
-<h1 id="4-tech--code-issues--notes">Code Issues &amp; Notes</h1>
-<h2 id="issues-fixed-in-this-refactor">Issues fixed in this
-refactor</h2>
-<table>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap bar">
+  <a class="brand" href="../"><span class="mark" aria-hidden="true">BF</span>Battle Frontier</a>
+  <nav aria-label="Handbook"><a href="../#guides">Guides</a><a href="../modmail/">Modmail</a><a href="../tech/">Technical</a></nav>
+</div></header>
+<main class="wrap inside" id="main">
+<a class="back" href="../">← Handbook home</a>
+<div class="intro"><h1>Feature status</h1><p>Use this reference when an older guide mentions a command you cannot find, or a command appears in Discord but fails to finish.</p></div>
+<div class="layout">
+<nav class="contents" aria-label="On this page"><p>On this page</p><ul>
+<li><a href="#paused-features">Paused features</a></li>
+<li><a href="#league-command-status">League command status</a></li>
+<li><a href="#maintenance-checks">Maintenance checks</a></li>
+</ul></nav>
+<article><h2 id="paused-features">Paused features</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Reference table"><table>
 <thead>
 <tr class="header">
-<th>File</th>
-<th>Issue</th>
-<th>Fix</th>
+<th>Feature</th>
+<th>Current workflow</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>bot.js</code></td>
-<td>Used MySQL (<code>mysql2/promise</code>) requiring a running DB
-server</td>
-<td>Replaced with <code>better-sqlite3</code> (embedded,
-file-based)</td>
+<td>Account registration, points, awards and weekly rewards</td>
+<td>Paused. Existing records are retained. The weekly reset is disabled.</td>
 </tr>
 <tr class="even">
-<td>All files</td>
-<td><code>config.json</code> path was at project root but inconsistently
-referenced</td>
-<td>Moved to <code>config/config.json</code>; all paths updated</td>
+<td>Match and Pokémon ban wagers</td>
+<td>Paused. Old prediction menus show a private notice. Team <strong>slot submissions</strong> through <code>/ban</code> are separate.</td>
 </tr>
 <tr class="odd">
-<td><code>database/registerUser.js</code></td>
-<td>MySQL error code <code>ER_DUP_ENTRY</code></td>
-<td>Updated to <code>SQLITE_CONSTRAINT</code></td>
+<td>Miscellaneous dispute intake</td>
+<td>Choose technical error, coordination or appeal. DM staff for help choosing.</td>
 </tr>
 <tr class="even">
-<td><code>database/updateUser.js</code></td>
-<td>Same MySQL error code</td>
-<td>Updated to <code>SQLITE_CONSTRAINT</code></td>
-</tr>
-<tr class="odd">
-<td><code>slash_commands/register.js</code></td>
-<td>Used <code>user.affectedRows</code> (MySQL API)</td>
-<td>Updated to <code>user.changes</code> (SQLite API)</td>
-</tr>
-<tr class="even">
-<td><code>slash_commands/setDisputeLogChannel.js</code></td>
-<td>Wrote config to hardcoded <code>'./config.json'</code></td>
-<td>Updated to <code>config/config.json</code> using
-<code>path.resolve</code></td>
-</tr>
-<tr class="odd">
-<td><code>slash_commands/setFeedbackChannel.js</code></td>
-<td>Same</td>
-<td>Same fix</td>
-</tr>
-<tr class="even">
-<td><code>commands/editTeamRegion.js</code></td>
-<td>File is empty (0 bytes)</td>
-<td>Needs implementation</td>
+<td>Role panels and ping</td>
+<td>Use Dyno for role assignment and a direct Discord mention for a ping.</td>
 </tr>
 </tbody>
-</table>
-<h2 id="json-data-files-not-yet-migrated-to-sqlite">JSON data files (not
-yet migrated to SQLite)</h2>
-<p>Each bot instance stores its live JSON data in the Git-ignored files
-below. Tracked templates under <code>config/defaults/</code> supply the
-initial values for a fresh instance.</p>
-<table>
+</table></div>
+<p>Deployment removes the paused slash commands from the picker. Preserve existing data during upgrades.</p>
+<h2 id="league-command-status">League command status</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Reference table"><table>
 <thead>
 <tr class="header">
-<th>File</th>
-<th>Manager</th>
-<th>Purpose</th>
+<th>Slash command</th>
+<th>Options</th>
+<th>Result and next step</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>config/threads.json</code></td>
-<td><code>utils/threadsManager.js</code></td>
-<td>Local, Git-ignored links between Discord users and their active DM
-ticket threads</td>
+<td><code>/brackets na</code>, <code>/brackets latam</code>, <code>/brackets emea</code>, <code>/brackets apac</code>, <code>/brackets worlds</code></td>
+<td>None</td>
+<td>Global. Builds an embed linking to the selected brackets on Zygarden. Dispatch calls an edit-only handler without acknowledging the command, so the links fail to display through the slash command.</td>
 </tr>
 <tr class="even">
-<td><code>config/bans.json</code></td>
-<td><code>utils/bansManager.js</code></td>
-<td>Stores player ban picks</td>
+<td><code>/manage_brackets na</code>, <code>/manage_brackets latam</code>, <code>/manage_brackets emea</code>, <code>/manage_brackets apac</code>, <code>/manage_brackets worlds</code></td>
+<td>None</td>
+<td>Defaults to Moderate Members. Registered without a dispatcher. The bracket helpers can generate management links through a flag.</td>
 </tr>
 <tr class="odd">
-<td><code>config/banPredictions.json</code></td>
-<td><code>utils/bansPredictionManager.js</code></td>
-<td>Ban prediction entries</td>
+<td><code>/generate_rounds</code></td>
+<td>Required <code>region</code>, numeric <code>round</code> from 1 to 7, and <code>channel</code>. Use a whole round number and a channel that supports private threads.</td>
+<td>Defaults to Manage Channels. Reads the selected round for each regional bracket from Zygarden. Creates one private <code>Team 1 vs Team 2</code> thread per matchup with both teams present, with one-week auto-archive. Mentions the invoker, without assigning team members. Staff control who can join. Re-running can create duplicate threads.</td>
 </tr>
 <tr class="even">
-<td><code>config/currentPredictions.json</code></td>
-<td><code>utils/predictionsManager.js</code></td>
-<td>Match predictions and saved results</td>
+<td><code>/tournament start</code></td>
+<td>None</td>
+<td>Defaults to Manage Channels. Registered without a matching dispatcher. Intended to start every configured regional bracket through the Zygarden API.</td>
 </tr>
 <tr class="odd">
-<td><code>config/weeklyRedeems.json</code></td>
-<td><code>utils/weeklyManager.js</code></td>
-<td>Weekly point redemption tracking</td>
+<td><code>/tournament progress</code></td>
+<td>None</td>
+<td>Defaults to Manage Channels. Registered without a matching dispatcher. Intended to advance every configured regional bracket to the next round.</td>
 </tr>
 <tr class="even">
-<td><code>config/regions.json</code>, <code>config/teams.json</code>,
-<code>config/tiers.json</code></td>
-<td>Various commands</td>
-<td>Tournament metadata</td>
+<td><code>/tournament edit</code></td>
+<td>Optional <code>battle_party</code>, <code>matchup_reveal</code>, <code>round_end</code>, <code>team_roster</code></td>
+<td>Defaults to Manage Channels. Registered without a matching dispatcher. Intended to update deadlines across regional brackets using ISO 8601 strings such as <code>2026-11-28T23:15:00Z</code>.</td>
 </tr>
 <tr class="odd">
-<td><code>config/worlds.json</code></td>
-<td><code>utils/worldsManager.js</code></td>
-<td>Teams qualified for Worlds</td>
+<td><code>/worlds</code></td>
+<td>None</td>
+<td>Privately displays qualified teams grouped by region from <code>config/worlds.json</code>. This is the qualification list. Legacy string-only entries normalize to a missing tier, which can break the display.</td>
+</tr>
+<tr class="even">
+<td><code>/worlds_admin add</code></td>
+<td>Required <code>team_name</code>, <code>region</code>, <code>tier</code></td>
+<td>Defaults to Manage Channels. Appends one qualification and confirms privately. Repeating the same entry can create duplicates. Use <code>/worlds</code> to check the result.</td>
+</tr>
+<tr class="odd">
+<td><code>/worlds_admin reset</code></td>
+<td>None</td>
+<td>Defaults to Manage Channels. Clears the qualifications in all four regions immediately, with no confirmation step before clearing.</td>
 </tr>
 </tbody>
-</table>
-<p>Bot commands update these files. Back them up alongside the SQLite
-database.</p>
-<p>Before upgrading an existing bot, stop it and back up its live JSON
-files and SQLite database. If any live data files are still at the
-project root, restore them there from the backup if the update removed
-them. On startup, the bot copies each old file into <code>config/</code>
-if its destination is missing. Existing files in <code>config/</code>
-take precedence. Keep the backup until you verify the imported data.
-Ticket links contain IDs only. Message history lives in Discord.</p>
-<footer class="guide-footer">
-  <a href="../">Battle Frontier home</a>
-</footer>
+</table></div>
+<p>Team slot submissions via <code>/ban</code> save locally. <code>/lockban</code>, <code>/viewban</code> and <code>/dumpban</code> are registered but currently lack matching dispatch. The separate <code>/start_vote</code> command also lacks dispatch. Staff can still <a href="../staff/#review-a-dispute">review reactions and publish rulings</a>.</p>
+<h2 id="maintenance-checks">Maintenance checks</h2>
+<p>Before retiring a workflow, confirm who uses it, inspect deployed commands and existing Discord component messages, and check shared configuration and data. Staff usage is still under review for reply announcements, the league catalog, Worlds lists, round generation, tournament changes and team slot bans.</p>
+<p>Trace definitions in <code>loadSlashCommands.js</code> and <code>slash_commands/managementDefinitions.js</code> through dispatch in <code>bot.js</code> and the relevant handler. Check nested options, permissions, both old and current buttons, selects and reactions. Keep source guide flow anchors stable.</p>
+<p>Verify changed JavaScript with <code>node --check</code> and inspect <code>git diff --check</code>. Loading command exports locally is different from invoking the deployment script, which replaces live commands. Verify staff, admin and member permissions in isolation before exercising live sends, pings or role changes. Keep live configuration, user IDs, links and message content out of documentation and fixtures.</p>
+</article>
+</div>
 </main>
+<footer class="foot"><div class="wrap bar"><a href="../">Battle Frontier home</a><a href="#main">Back to top ↑</a></div></footer>
 </body>
 </html>

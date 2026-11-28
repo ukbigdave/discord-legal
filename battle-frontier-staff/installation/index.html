@@ -4,260 +4,108 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Installation &amp; Configuration | Battle Frontier Discord Bot</title>
+  <title>Install and configure · Battle Frontier</title>
   <link rel="stylesheet" href="../guide.css">
 </head>
 <body>
-<main>
-<nav aria-label="Guide navigation">
-  <a href="../">Battle Frontier home</a>
-</nav>
-<h1 id="1-tech--installation--configuration">Installation &amp; Configuration</h1>
-<h2 id="prerequisites">Prerequisites</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Requirement</th>
-<th>Minimum version</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Node.js</td>
-<td>18.x LTS or later</td>
-</tr>
-<tr class="even">
-<td>npm</td>
-<td>9.x or later</td>
-</tr>
-</tbody>
-</table>
-<p>No database server is required. The bot uses <strong>SQLite</strong>
-via <code>better-sqlite3</code>; the database file is created
-automatically at <code>config/battlefrontier.db</code> on first
-start.</p>
-<hr />
-<h2 id="step-1--clone--install-dependencies">Step 1 — Clone &amp;
-install dependencies</h2>
-<pre class="bash"><code>git clone https://github.com/ukbigdave/BattleFrontier.git
-cd BattleFrontier
-npm install</code></pre>
-<blockquote>
-<p><code>better-sqlite3</code> is a native Node add-on. It compiles
-during <code>npm install</code> using the system's C++ toolchain.<br />
-On Ubuntu/Debian:
-<code>sudo apt-get install -y build-essential</code><br />
-On Windows: install <em>Visual Studio Build Tools</em> (C++
-workload).</p>
-</blockquote>
-<hr />
-<h2 id="step-2--create-the-config-file">Step 2 — Create the config
-file</h2>
-<pre class="bash"><code>mkdir -p config
-cp config/config.example.json config/config.json</code></pre>
-<p>Edit <code>config/config.json</code> with your values:</p>
-<pre class="json"><code>{
-  &quot;token&quot;: &quot;YOUR_DISCORD_BOT_TOKEN&quot;,
-  &quot;clientId&quot;: &quot;YOUR_DISCORD_APPLICATION_CLIENT_ID&quot;,
-  &quot;guildId&quot;: &quot;YOUR_DISCORD_SERVER_GUILD_ID&quot;,
-  &quot;status&quot;: &quot;Battle Frontier&quot;,
-  &quot;statusType&quot;: 0,
-  &quot;disputeChannel&quot;: &quot;DISCORD_CHANNEL_ID_FOR_DISPUTES&quot;,
-  &quot;disputeLogChannel&quot;: &quot;DISCORD_CHANNEL_ID_FOR_DISPUTE_LOGS&quot;,
-  &quot;feedbackChannel&quot;: &quot;DISCORD_FORUM_CHANNEL_ID_FOR_FEEDBACK&quot;,
-  &quot;dmChannel&quot;: &quot;DISCORD_CHANNEL_ID_FOR_DM_TICKETS&quot;,
-  &quot;announcementChannel&quot;: &quot;DISCORD_CHANNEL_ID_FOR_ANNOUNCEMENTS&quot;,
-  &quot;dmAnnouncementChannel&quot;: &quot;DISCORD_CHANNEL_ID_FOR_DM_ANNOUNCEMENTS&quot;,
-  &quot;admin&quot;: [],
-  &quot;permissionRoles&quot;: [],
-  &quot;leadPermissionRoles&quot;: [],
-  &quot;pingRoles&quot;: [],
-  &quot;bearerToken&quot;: &quot;&quot;,
-  &quot;disputeRoles&quot;: {
-    &quot;technical&quot;: &quot;ROLE_ID_FOR_TECHNICAL_ERROR_DISPUTES&quot;,
-    &quot;coordination&quot;: &quot;ROLE_ID_FOR_COORDINATION_DISPUTES&quot;,
-    &quot;appeal&quot;: &quot;ROLE_ID_FOR_DISPUTE_APPEALS&quot;
-  },
-  &quot;threadTagRoles&quot;: {
-    &quot;evidence&quot;: &quot;ROLE_ID_FOR_EVIDENCE_TAG&quot;,
-    &quot;score&quot;: &quot;ROLE_ID_FOR_SCORE_TAG&quot;,
-    &quot;lead&quot;: &quot;ROLE_ID_FOR_LEAD_REFEREE_TAG&quot;,
-    &quot;ref_app&quot;: &quot;ROLE_ID_FOR_REFEREE_APP_TAG&quot;,
-    &quot;query&quot;: &quot;ROLE_ID_FOR_QUERY_TAG&quot;,
-    &quot;staff&quot;: &quot;ROLE_ID_FOR_STAFF_TAG&quot;,
-    &quot;feedback&quot;: &quot;ROLE_ID_FOR_FEEDBACK_TAG&quot;,
-    &quot;team&quot;: &quot;ROLE_ID_FOR_TEAM_TAG&quot;,
-    &quot;captain&quot;: &quot;ROLE_ID_FOR_CAPTAIN_TAG&quot;
-  }
-}</code></pre>
-<p><strong>Field reference:</strong></p>
-<table>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap bar">
+  <a class="brand" href="../"><span class="mark" aria-hidden="true">BF</span>Battle Frontier</a>
+  <nav aria-label="Handbook"><a href="../#guides">Guides</a><a href="../modmail/">Modmail</a><a href="../tech/">Technical</a></nav>
+</div></header>
+<main class="wrap inside" id="main">
+<a class="back" href="../">← Handbook home</a>
+<div class="intro"><h1>Install and configure</h1><p>Prepare the runtime and connect a Battle Frontier bot instance to its Discord server.</p></div>
+<div class="layout">
+<nav class="contents" aria-label="On this page"><p>On this page</p><ul>
+<li><a href="#install-dependencies">Install dependencies</a></li>
+<li><a href="#configure-discord">Configure Discord</a></li>
+<li><a href="#configuration-reference">Configuration reference</a></li>
+<li><a href="#welcome-dm">Welcome DM</a></li>
+</ul></nav>
+<article><h2 id="install-dependencies">Install dependencies</h2>
+<p>Work from the repository root. Use a supported Node.js LTS release (Node 22 or newer LTS) and its bundled npm. The repository retains its SQLite packages and schema for the paused points system.</p>
+<pre class="bash"><code>npm install
+# Only for a new instance
+cp -n config/config.example.json config/config.json</code></pre>
+<p>For an existing installation, keep its current <code>config/config.json</code>. The tracked lockfile still lists the old MySQL dependency set. Use <code>npm install</code> for the current manifest until the lockfile is refreshed and committed. The native <code>sqlite3</code> package may need a local build toolchain if a prebuilt binary is unavailable.</p>
+<h2 id="configure-discord">Configure Discord</h2>
+<ol type="1">
+<li>Set <code>token</code>, <code>clientId</code> (Application ID), and <code>guildId</code> (Server ID) in <code>config/config.json</code>. Use Discord Developer Mode to copy server, channel, role, and user IDs.</li>
+<li>Enable <strong>Message Content Intent</strong> and <strong>Server Members Intent</strong> under <strong>Bot</strong> in the Discord Developer Portal. The process requests both intents. Server Members Intent lets the bot receive join events for welcome DMs.</li>
+<li>Install the app with the <code>bot</code> and <code>applications.commands</code> scopes. Give the bot <strong>View Channel</strong>, <strong>Send Messages</strong>, <strong>Read Message History</strong>, <strong>Embed Links</strong>, <strong>Attach Files</strong>, and <strong>Add Reactions</strong> where its workflows use them. Enable <strong>Create Public Threads</strong>, <strong>Send Messages in Threads</strong>, and <strong>Manage Threads</strong> for DM modmail and disputes. Enable <strong>Create Private Threads</strong> where the Create Ticket panel and matchup thread generation will be used. Allow <strong>Manage Channels</strong> for channel renames and <strong>Manage Roles</strong> for league role changes, with the bot role above the roles it manages. Configure mention permissions where staff notifications are expected.</li>
+<li>Restrict the modmail and dispute parent channels to the intended staff. Discord public threads inherit visibility from their parent. Choose a text channel that supports private threads for the Create Ticket panel.</li>
+</ol>
+<h2 id="configuration-reference">Configuration reference</h2>
+<p>Use the tracked <code>config/config.example.json</code> as the field reference. Replace sample IDs with real IDs or leave optional destinations and roles unset. Keep credentials in the local configuration.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Reference table"><table>
 <thead>
 <tr class="header">
 <th>Field</th>
-<th>Type</th>
-<th>Where to find it</th>
-<th>Notes</th>
+<th>Effect</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>token</code></td>
-<td>string</td>
-<td>Discord Developer Portal → Your App → Bot → Token</td>
-<td>Keep secret — never commit</td>
+<td><code>token</code>, <code>clientId</code>, <code>guildId</code></td>
+<td>Bot login, Discord application, and home server. Deployment uses the application and server IDs.</td>
 </tr>
 <tr class="even">
-<td><code>clientId</code></td>
-<td>string</td>
-<td>Developer Portal → Your App → OAuth2 → Client ID</td>
-<td>Also called Application ID</td>
-</tr>
-<tr class="odd">
-<td><code>guildId</code></td>
-<td>string</td>
-<td>Discord → Right-click your server → Copy Server ID (Developer Mode
-must be on)</td>
-<td>Used to register guild-scoped slash commands</td>
-</tr>
-<tr class="even">
-<td><code>status</code></td>
-<td>string</td>
-<td>Any text</td>
-<td>Displayed as the bot's activity (e.g., "Battle Frontier")</td>
-</tr>
-<tr class="odd">
-<td><code>statusType</code></td>
-<td>integer</td>
-<td><code>0</code>=Playing, <code>1</code>=Streaming,
-<code>2</code>=Listening, <code>3</code>=Watching,
-<code>5</code>=Competing</td>
-<td>Integer representing activity type</td>
-</tr>
-<tr class="even">
-<td><code>disputeChannel</code></td>
-<td>string</td>
-<td>Right-click the disputes channel → Copy Channel ID</td>
-<td>Threads for disputes are created here</td>
-</tr>
-<tr class="odd">
-<td><code>disputeLogChannel</code></td>
-<td>string</td>
-<td>Right-click the log channel → Copy Channel ID</td>
-<td>Logs dispute activity; can be set via
-<code>/settings-admin-update</code></td>
-</tr>
-<tr class="even">
-<td><code>feedbackChannel</code></td>
-<td>string</td>
-<td>Right-click the feedback forum → Copy Channel ID</td>
-<td>Must be a <strong>Forum</strong> channel; can be set via
-<code>/settings-admin-update</code></td>
-</tr>
-<tr class="odd">
 <td><code>dmChannel</code></td>
-<td>string</td>
-<td>Right-click the DM tickets channel → Copy Channel ID</td>
-<td>Channel where private message ticket threads are created</td>
-</tr>
-<tr class="even">
-<td><code>announcementChannel</code></td>
-<td>string</td>
-<td>Right-click the announcements channel → Copy Channel ID</td>
-<td>Used by <code>/announce</code> and <code>/lead_announce</code>
-commands</td>
+<td>Text channel used as the parent for modmail threads. Close active modmail before changing it.</td>
 </tr>
 <tr class="odd">
 <td><code>dmAnnouncementChannel</code></td>
-<td>string</td>
-<td>Right-click the DM announcements channel → Copy Channel ID</td>
-<td>Used for DM announcements; set to <code>"none"</code> to
-disable</td>
+<td>Optional staff notice destination when <code>/open</code> includes an initial message or file. An unset value or <code>"none"</code> disables notices.</td>
 </tr>
 <tr class="even">
+<td><code>disputeChannel</code>, <code>disputeLogChannel</code></td>
+<td>Text channel for dispute threads and optional destination for new dispute notices.</td>
+</tr>
+<tr class="odd">
+<td><code>announcementChannel</code></td>
+<td>Destination for <code>/announce</code> and <code>/lead-announce</code>.</td>
+</tr>
+<tr class="even">
+<td><code>feedbackChannel</code></td>
+<td>Forum for <code>/feedback</code> posts.</td>
+</tr>
+<tr class="odd">
 <td><code>admin</code></td>
-<td>array</td>
-<td>Array of Discord user IDs</td>
-<td>Select <strong>Bot admins</strong> in
-<code>/settings-admin-update</code></td>
-</tr>
-<tr class="odd">
-<td><code>permissionRoles</code></td>
-<td>array</td>
-<td>Array of Discord role IDs</td>
-<td>Roles allowed to run staff commands, including modmail</td>
+<td>List of Discord user IDs with bot admin access in the configured server. This list also supplies the admin mentions in private Create Ticket threads.</td>
 </tr>
 <tr class="even">
-<td><code>leadPermissionRoles</code></td>
-<td>array</td>
-<td>Array of Discord role IDs</td>
-<td>Roles allowed to post lead announcements</td>
-</tr>
-<tr class="odd">
-<td><code>pingRoles</code></td>
-<td>array</td>
-<td>Array of Discord role IDs</td>
-<td>Roles to ping when new DM tickets are opened</td>
-</tr>
-<tr class="even">
-<td><code>bearerToken</code></td>
-<td>string</td>
-<td>Your API bearer token</td>
-<td>Required for tournament API calls; leave empty if not using
-tournament features</td>
+<td><code>permissionRoles</code>, <code>leadPermissionRoles</code>, <code>pingRoles</code></td>
+<td>Role ID lists for staff commands, lead announcements, and new modmail threads respectively.</td>
 </tr>
 <tr class="odd">
 <td><code>disputeRoles</code></td>
-<td>object</td>
-<td>Object with role IDs</td>
-<td>Roles to ping for different dispute types. Object properties:
-<code>technical</code> (for technical error disputes),
-<code>coordination</code> (for coordination disputes),
-<code>appeal</code> (for dispute appeals)</td>
+<td>Optional role IDs under <code>technical</code>, <code>coordination</code>, and <code>appeal</code>.</td>
 </tr>
 <tr class="even">
 <td><code>threadTagRoles</code></td>
-<td>object</td>
-<td>Object with role IDs</td>
-<td>Maps thread tag buttons to role IDs. Each property represents a tag:
-<code>evidence</code>, <code>score</code>, <code>lead</code>,
-<code>ref_app</code>, <code>query</code>, <code>staff</code>,
-<code>feedback</code>, <code>team</code>, <code>captain</code></td>
+<td>Optional role IDs for each modmail classification. The <code>feedback</code> role is also mentioned on new feedback forum posts. See the <a href="../modmail/#buttons-at-the-top-of-modmail">modmail button table</a>.</td>
+</tr>
+<tr class="odd">
+<td><code>status</code>, <code>statusType</code></td>
+<td>Bot activity text and type. The settings choices are Playing (<code>0</code>), Streaming (<code>1</code>), Listening (<code>2</code>), Watching (<code>3</code>), and Competing (<code>5</code>). Activity text enables the display.</td>
+</tr>
+<tr class="even">
+<td><code>bearerToken</code></td>
+<td>Zygarden bearer token used by the tournament write helpers. See the <a href="../code-notes/#league-command-status">tournament command status</a>.</td>
 </tr>
 </tbody>
-</table>
-<blockquote>
-<p><strong><code>config/config.json</code> and <code>config/*.db</code>
-are gitignored</strong> — they will never be committed.</p>
-</blockquote>
-<hr />
-<h2 id="optional--welcome-dms">Optional — Welcome DMs</h2>
-<p>Create <code>config/welcomeDM.json</code> to send a direct message to
-new members of the server configured by <code>guildId</code>.</p>
+</table></div>
+<h2 id="welcome-dm">Welcome DM</h2>
+<p>To enable welcome DMs on the home server, create <code>config/welcomeDM.json</code> with a message such as:</p>
 <pre class="json"><code>{
-  &quot;message&quot;: &quot;Welcome {username}, thanks for joining The Battle Frontier please make your way to &lt;#1148324281244205149&gt;  to read the rules and most importantly to select roles to gain access to relevant areas of the server\n\nGlad to have you on board!&quot;
+  &quot;message&quot;: &quot;Welcome {username}! Please read the rules and select your roles.&quot;
 }</code></pre>
-<p>The bot replaces <code>{username}</code> with the joining member's
-Discord username. Use a non-empty message that fits within 2,000
-characters after the substitution. If the file is missing, welcome DMs
-are disabled. The bot checks the file on the first eligible join and
-caches the result. Restart the bot after adding, editing, or removing
-the file. Enable <strong>Server Members Intent</strong> in the Discord
-Developer Portal for the bot to receive join events.</p>
-<h2 id="step-3--invite-the-bot-to-your-server">Step 3 — Invite the bot
-to your server</h2>
-<p>Go to the Developer Portal → OAuth2 → URL Generator:</p>
-<ul>
-<li><strong>Scopes</strong>: <code>bot</code>,
-<code>applications.commands</code></li>
-<li><strong>Bot Permissions</strong>: Send Messages, Read Messages/View
-Channels, Manage Channels, Manage Threads, Create Public Threads, Send
-Messages in Threads, Embed Links, Attach Files, Read Message History,
-Add Reactions, Mention Everyone, Use External Emojis</li>
-</ul>
-<footer class="guide-footer">
-  <a href="../">Battle Frontier home</a>
-</footer>
+<p>The bot replaces every <code>{username}</code> with the joining member's Discord username. Use a nonblank message within Discord's 2,000-character limit after substitution. The bot loads the file on the first eligible join and caches the result. Restart after adding, editing, or removing the file. A missing file disables welcome DMs. If the member replies, their message goes through <a href="../modmail/">modmail</a>.</p>
+<p><a href="../slash-commands/">Continue to command registration</a></p>
+</article>
+</div>
 </main>
+<footer class="foot"><div class="wrap bar"><a href="../">Battle Frontier home</a><a href="#main">Back to top ↑</a></div></footer>
 </body>
 </html>

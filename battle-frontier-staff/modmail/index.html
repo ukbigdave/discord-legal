@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>DM modmail · Battle Frontier</title>
+  <link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap bar">
+  <a class="brand" href="../"><span class="mark" aria-hidden="true">BF</span>Battle Frontier</a>
+  <nav aria-label="Handbook"><a href="../#guides">Guides</a><a href="../modmail/">Modmail</a><a href="../tech/">Technical</a></nav>
+</div></header>
+<main class="wrap inside" id="main">
+<a class="back" href="../">← Handbook home</a>
+<div class="intro"><h1>DM modmail</h1><p>A member writes to the bot in Discord. Staff work in a linked thread. Use this guide to follow a conversation from the first DM through closure.</p></div>
+<div class="layout">
+<nav class="contents" aria-label="On this page"><p>On this page</p><ul>
+<li><a href="#open-a-conversation">Open a conversation</a></li>
+<li><a href="#find-the-thread-and-read-the-evidence">Find the thread and read the evidence</a></li>
+<li><a href="#reply-to-the-member">Reply to the member</a></li>
+<li><a href="#buttons-at-the-top-of-modmail">Buttons at the top of modmail</a></li>
+<li><a href="#close-or-reopen-a-conversation">Close or reopen a conversation</a></li>
+<li><a href="#private-discord-tickets">Private Discord tickets</a></li>
+</ul></nav>
+<article><h2 id="open-a-conversation">Open a conversation</h2>
+<p><strong>If you’re a member</strong>, send the bot a direct message with your question, screenshot, or evidence. Replies to a welcome DM work too. The first DM opens a thread and the bot attempts a <strong>Ticket open!</strong> DM. Further messages go to the same thread. If the bot says modmail is unavailable, contact staff in the server.</p>
+<p><strong>If you’re staff</strong>, use <code>/open user:@Member</code> in the configured server. You can add a <code>message</code>, a <code>file</code>, or both. Opening without content prepares the thread for staff. Supplying content sends the first DM and can post <strong>DM incoming!</strong> in the configured staff notice channel. Use <code>silent:true</code> to skip the opening role ping. The message and notice still go out. Choose a human recipient. If they already have a linked thread, follow the link and use <code>/reply</code> there.</p>
+<p>The thread header mentions the member and normally pings the Modmail ping roles. The bot creates a public thread <strong>inside the Modmail parent channel</strong>. Admins should restrict that parent to the intended staff. See <a href="../admin/#modmail-access">configure modmail access</a>.</p>
+<h2 id="find-the-thread-and-read-the-evidence">Find the thread and read the evidence</h2>
+<p>Run <code>/list</code> for a private list of active links. Each entry pairs a member with their thread. A thread auto-archived by Discord can still appear here.</p>
+<ul>
+<li><strong>Message Received</strong> (green) contains the member’s text. Files follow as attachments. The bot tries to react ✅ to the original DM.</li>
+<li><strong>Message Received (Forwarded)</strong> shows the first snapshot of a forwarded message and its files.</li>
+<li><strong>Corrections and large files.</strong> Send a new DM when correcting evidence. Edits to earlier DMs do not relay. Above 10 MB the bot warns the member and still attempts forwarding. Try a smaller file or a shareable link if it fails.</li>
+<li><strong>Dispute evidence.</strong> Match incoming evidence to the relevant dispute. The Action button labels the modmail thread for review. Staff still need to associate the evidence with the case.</li>
+</ul>
+<h2 id="reply-to-the-member">Reply to the member</h2>
+<p>Ordinary thread messages stay with staff. To send a DM, run <code>/reply</code> <strong>in the linked thread</strong>, with a <code>message</code> (up to 4,000 characters), one <code>file</code>, or both. The member sees a <strong>New message!</strong> DM from the Battle Frontier Referee Team. Staff see a red <strong>Message Sent</strong> entry with staff attribution and the file. Command confirmations are private to the invoker.</p>
+<p><strong>Check the confirmation before retrying.</strong> If DM delivery failed, retry in the same thread. If the bot says the DM was delivered but the log failed, the member already received it. If the bot cannot post in the thread, check that it still exists and that the bot can view and reopen it.</p>
+<h2 id="buttons-at-the-top-of-modmail">Buttons at the top of modmail</h2>
+<p>The two <strong>Action</strong> rows appear when the thread opens. Each blue button replaces the prefix in the thread name and mentions the matching role when configured. The ticket stays open. A second click can ping again. Use <strong>Score</strong> for a score review and <strong>Dispute Evidence</strong> for evidence that referees need to match to a case. Send any member-facing update with <code>/reply</code>.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Reference table"><table>
+<thead>
+<tr class="header">
+<th>Row</th>
+<th>Button</th>
+<th>Thread prefix or result</th>
+<th>Optional role setting in <code>/settings-admin-update</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>Dispute Evidence</strong></td>
+<td><code>[EVIDENCE]</code></td>
+<td>Evidence tag role (<code>threadTagRoles.evidence</code>)</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td><strong>Score</strong></td>
+<td><code>[SCORE]</code></td>
+<td>Score tag role (<code>threadTagRoles.score</code>)</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td><strong>Lead Referee</strong></td>
+<td><code>[LEAD]</code></td>
+<td>Lead tag role (<code>threadTagRoles.lead</code>)</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td><strong>Referee Application</strong></td>
+<td><code>[REF APP]</code></td>
+<td>Referee applications role (<code>threadTagRoles.ref_app</code>)</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td><strong>Question/Answer</strong></td>
+<td><code>[QUERY]</code></td>
+<td>Question tag role (<code>threadTagRoles.query</code>)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>Staff</strong></td>
+<td><code>[STAFF]</code></td>
+<td>Staff tag role (<code>threadTagRoles.staff</code>)</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td><strong>Feedback</strong></td>
+<td><code>[FEEDBACK]</code></td>
+<td>Feedback role (<code>threadTagRoles.feedback</code>). This setting also controls forum feedback mentions.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>Team</strong></td>
+<td><code>[TEAM]</code></td>
+<td>Team tag role (<code>threadTagRoles.team</code>)</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td><strong>Captain</strong></td>
+<td><code>[CAPTAIN]</code></td>
+<td>Captain tag role (<code>threadTagRoles.captain</code>)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>Close</strong> (red)</td>
+<td>Same as <code>/close</code> with the default DM.</td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="close-or-reopen-a-conversation">Close or reopen a conversation</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Reference table"><table>
+<thead>
+<tr class="header">
+<th>Action in the linked thread</th>
+<th>What the member receives</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Red <strong>Close</strong> button</td>
+<td>The default <strong>Ticket closed!</strong> DM.</td>
+</tr>
+<tr class="even">
+<td><code>/close</code></td>
+<td>The default closing DM, or your own closing text in the optional <code>message</code> field.</td>
+</tr>
+<tr class="odd">
+<td><code>/force-close</code></td>
+<td>No closing DM. Use this for silent closure.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each action posts <strong>Thread closed!</strong>, archives the thread and removes its active link. If the closing DM fails, the ticket is already closed. A later DM starts a fresh thread. Discord’s one-week auto-archive alone leaves the link active. Use a bot close action to end the relay.</p>
+<h2 id="private-discord-tickets">Private Discord tickets</h2>
+<p>The <strong>Create Ticket</strong> panel opens a separate private Discord thread. Post the panel with <code>/add_ticket_button</code> in a text channel that supports private threads. Check who can use the command in Discord’s integration settings. The command has no built-in staff check.</p>
+<ol type="1">
+<li>Click <strong>Create Ticket</strong> once. The bot creates <code>ticket-&lt;username&gt;</code>, adds the requester, and privately returns a link. Repeated clicks can open additional threads.</li>
+<li>The requester posts the video, a brief description, and the opposing team <strong>in the thread</strong>. The starter mentions the requester and bot admins. Staff need private-thread access or an invitation to participate.</li>
+<li>Reply directly in the thread and finish with Discord’s archive control. The thread requests one-week auto-archive. Modmail commands and <code>/list</code> only follow DM-linked tickets.</li>
+</ol>
+<p>If setup fails after a click, check the panel channel for a partially created thread before trying again. Current and older Create Ticket panels both use this workflow.</p>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap bar"><a href="../">Battle Frontier home</a><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

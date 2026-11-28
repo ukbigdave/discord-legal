@@ -4,267 +4,128 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Staff (Referee / Moderator) Instructions | Battle Frontier Discord Bot</title>
+  <title>Moderators &amp; referees · Battle Frontier</title>
   <link rel="stylesheet" href="../guide.css">
 </head>
 <body>
-<main>
-<nav aria-label="Guide navigation">
-  <a href="../">Battle Frontier home</a>
-</nav>
-<h1 id="6-staff-referee--moderator-instructions">Staff (Referee / Moderator) Instructions</h1>
-<h2 id="dm-relay-ticket-system">DM relay (ticket system)</h2>
-<p>The bot relays incoming DMs to staff threads as green <strong>Message
-Received</strong> embeds. Staff replies appear as red <strong>Message
-Sent</strong> embeds in the thread. The slash command confirmation is
-private.</p>
-<table>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap bar">
+  <a class="brand" href="../"><span class="mark" aria-hidden="true">BF</span>Battle Frontier</a>
+  <nav aria-label="Handbook"><a href="../#guides">Guides</a><a href="../modmail/">Modmail</a><a href="../tech/">Technical</a></nav>
+</div></header>
+<main class="wrap inside" id="main">
+<a class="back" href="../">← Handbook home</a>
+<div class="intro"><h1>Moderators &amp; referees</h1><p>Work the modmail queue, review match evidence, and send a ruling to the captains.</p></div>
+<div class="layout">
+<nav class="contents" aria-label="On this page"><p>On this page</p><ul>
+<li><a href="#work-the-modmail-queue">Work the modmail queue</a></li>
+<li><a href="#review-a-dispute">Review a dispute</a></li>
+<li><a href="#draft-a-ruling">Draft a ruling</a></li>
+<li><a href="#publish-or-follow-up">Publish or follow up</a></li>
+<li><a href="#run-league-operations">Run league operations</a></li>
+</ul></nav>
+<article><h2 id="work-the-modmail-queue">Work the modmail queue</h2>
+<p>Use <code>/list</code> for your active threads. Discuss the case with colleagues inside the staff thread. Use <code>/reply</code> when the member needs a DM. The Action rows classify a ticket, notify roles, or close the conversation.</p>
+<p><a href="../modmail/">Open the full modmail walkthrough</a> · <a href="../modmail/#buttons-at-the-top-of-modmail">Ticket buttons and role mentions</a> · <a href="../modmail/#private-discord-tickets">Private Create Ticket threads</a></p>
+<h2 id="review-a-dispute">Review a dispute</h2>
+<p>Look in the <strong>Disputes parent</strong> for a thread named by dispute type, region, tier and team. It inherits parent visibility. Check both communication screenshots and the <a href="../members/#submit-a-dispute">member’s submission details</a>. Technical issues, coordination issues, and appeals can each mention their own review role. The Dispute log can also receive a new-case notice. Match follow-up DMs to the case via modmail.</p>
+<p>On a bot-authored message in a dispute thread, exactly six 🏆 (defwin), 🔁 (rematch), or ❌ (no rematch) reactions prompt staff and add <code>[ANNOUNCE]</code> to the thread name. The count can include the bot’s reaction and does not filter by voter role. Review the evidence and publish the decision yourself. The registered <code>/start_vote</code> command currently lacks a working handler.</p>
+<h2 id="draft-a-ruling">Draft a ruling</h2>
+<p>Use a <code>/template</code> command to get a <strong>private draft</strong>. Its default permission is <strong>Moderate Members</strong>. Enter the competition field as text (up to 60 characters) and select game 1–3 where required. Check names, scores and rule references. Replace any <code>TIMESTAMP</code> placeholder before sending.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Reference table"><table>
 <thead>
 <tr class="header">
-<th>Command</th>
-<th>Use</th>
+<th>Slash command</th>
+<th>Required options</th>
+<th>Draft outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>/open</code></td>
-<td>Opens a ticket for the selected user. Add <code>message</code> or
-<code>file</code> to send the first DM. Set <code>silent</code> to skip
-the role ping</td>
+<td><code>/template noshow</code></td>
+<td><code>player</code>, <code>opponent</code>, <code>field</code>, <code>score</code></td>
+<td>Starts the series at the supplied score to zero and asks players to reschedule remaining games.</td>
 </tr>
 <tr class="even">
-<td><code>/reply</code></td>
-<td>Sends a message, an attachment in <code>file</code>, or both to the
-user linked to the current thread</td>
+<td><code>/template noshow_after_round_ends</code></td>
+<td><code>player</code>, <code>opponent</code>, <code>field</code></td>
+<td>Awards 3–0 and directs the recipient to DM staff about updating the score.</td>
 </tr>
 <tr class="odd">
-<td><code>/close</code></td>
-<td>Archives the current ticket and DMs the user. Use
-<code>message</code> to customize the closing notice</td>
+<td><code>/template nocomms warn</code></td>
+<td><code>player</code>, <code>opponent</code>, <code>field</code>, <code>opposing_captain</code></td>
+<td>Requests a response and evidence by a deadline.</td>
 </tr>
 <tr class="even">
-<td><code>/force-close</code></td>
-<td>Archives the current ticket without sending a closing notice</td>
+<td><code>/template nocomms penalty</code></td>
+<td><code>player</code>, <code>opponent</code>, <code>opposing_captain</code></td>
+<td>Grants a 1–0 lead and asks players to finish by a deadline.</td>
 </tr>
 <tr class="odd">
-<td><code>/list</code></td>
-<td>Privately lists active ticket links, including threads auto-archived
-by Discord</td>
-</tr>
-</tbody>
-</table>
-<h2 id="dispute-management">Dispute management</h2>
-<p>Disputes are created by members via <code>/dispute</code>. Staff
-manage them in the dispute channel threads.</p>
-<table>
-<thead>
-<tr class="header">
-<th>Command</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>/dispute &lt;subcommand&gt; ...</code></td>
-<td>Members submit disputes (see Member section). Creates a thread in
-the disputes channel</td>
-</tr>
-</tbody>
-</table>
-<p>Staff react to dispute thread messages with:</p>
-<ul>
-<li>🏆 — Victory / Defwin</li>
-<li>🔁 — Rematch</li>
-<li>❌ — No action / Dismiss</li>
-</ul>
-<p>When a reaction reaches <strong>6 votes</strong>, the bot
-auto-announces the decision.</p>
-<h2 id="response-templates-slash-commands">Response templates (Slash
-commands)</h2>
-<p>Pre-formatted referee decision messages:</p>
-<table>
-<thead>
-<tr class="header">
-<th>Command</th>
-<th>Use case</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>/template rematch</code></td>
-<td>Standard rematch ruling</td>
-</tr>
-<tr class="even">
 <td><code>/template defwin</code></td>
-<td>Defensive win awarded</td>
+<td><code>player</code>, <code>opponent</code>, <code>game_number</code>, <code>field</code>, <code>explanation</code>, <code>frame_drop</code>, <code>device_issue</code></td>
+<td>Awards the specified game to the player. Each true flag appends explanatory text.</td>
+</tr>
+<tr class="even">
+<td><code>/template rematch</code></td>
+<td><code>player</code>, <code>opponent</code>, <code>game_number</code>, <code>field</code>, <code>explanation</code>, <code>frame_drop</code>, <code>device_issue</code></td>
+<td>Directs a replay of the specified game. Each true flag appends explanatory text.</td>
 </tr>
 <tr class="odd">
 <td><code>/template no_rematch</code></td>
-<td>Rematch denied</td>
-</tr>
-<tr class="even">
-<td><code>/template noshow</code></td>
-<td>No-show ruling</td>
-</tr>
-<tr class="odd">
-<td><code>/template noshow_after_round_ends</code></td>
-<td>No-show after round ended</td>
+<td><code>player</code>, <code>opponent</code>, <code>game_number</code>, <code>field</code>, <code>explanation</code></td>
+<td>Denies a rematch and tells recipients to score the game for the opponent.</td>
 </tr>
 <tr class="even">
 <td><code>/template no_defwin</code></td>
-<td>Defwin denied</td>
-</tr>
-<tr class="odd">
-<td><code>/template esub_before_team_reveal</code></td>
-<td>Emergency sub before team reveal</td>
-</tr>
-<tr class="even">
-<td><code>/template esub_after_team_reveal</code></td>
-<td>Emergency sub after team reveal</td>
-</tr>
-<tr class="odd">
-<td><code>/template no_comms_warn</code></td>
-<td>Communication warning</td>
-</tr>
-<tr class="even">
-<td><code>/template no_comms_penalty</code></td>
-<td>Communication penalty</td>
+<td><code>player</code>, <code>opponent</code>, <code>game_number</code>, <code>field</code>, <code>explanation</code></td>
+<td>Denies a defwin and tells recipients to score the game for the opponent.</td>
 </tr>
 </tbody>
-</table>
-<h2 id="announcements">Announcements</h2>
-<table>
+</table></div>
+<h2 id="publish-or-follow-up">Publish or follow up</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Reference table"><table>
 <thead>
 <tr class="header">
-<th>Command</th>
-<th>Description</th>
+<th>Slash command</th>
+<th>Required options</th>
+<th>Result and next step</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>/announce</code></td>
-<td>Posts a dispute announcement in the configured announcement channel
-and mentions two captains</td>
+<td><code>captain-1</code>, <code>captain-2</code>, <code>message</code></td>
+<td>Staff posts a <strong>Dispute Announcement</strong> in <strong>Announcements</strong> and mentions both captains. If the source can be renamed, it gets the <code>[CL]</code> prefix. Review the destination for the posted ruling. The prefix is a status marker.</td>
 </tr>
 <tr class="even">
 <td><code>/lead-announce</code></td>
-<td>Posts an appeal announcement. Requires a lead staff role, bot admin
-access, or Manage Channels</td>
+<td><code>captain-1</code>, <code>captain-2</code>, <code>message</code></td>
+<td>Lead staff posts a <strong>Dispute Appeal Announcement</strong> to the same destination with both mentions. The flow ends after posting and private confirmation.</td>
 </tr>
 <tr class="odd">
 <td><code>/reply-announce</code></td>
-<td>Replies to a message in the current channel with a dispute
-announcement</td>
+<td><code>captain-1</code>, <code>captain-2</code>, <code>message</code>, <code>message-id</code></td>
+<td>Staff replies to the specified message in the current channel with the ruling and both mentions. A missing message prompts staff to check the channel and ID.</td>
 </tr>
 <tr class="even">
 <td><code>/say</code></td>
-<td>Posts supplied text as the bot in a selected channel</td>
+<td><code>channel</code>, <code>message</code></td>
+<td>Staff sends text as the bot to the chosen sendable channel.</td>
 </tr>
 </tbody>
-</table>
-<p>The standard announcement, reply, and say commands accept bot admins,
-configured staff roles, Manage Messages, or Manage Channels. Their
-confirmations are private. <code>/announce</code> marks the source
-channel with the <code>[CL]</code> prefix when the bot can rename
-it.</p>
-<h2 id="tournament-management">Tournament management</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Command</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>/tournament_start region:&lt;r&gt; tier:&lt;t&gt;</code></td>
-<td>Starts a tournament bracket</td>
-</tr>
-<tr class="even">
-<td><code>/tournament_progress region:&lt;r&gt; tier:&lt;t&gt;</code></td>
-<td>Advances the tournament to the next round</td>
-</tr>
-<tr class="odd">
-<td><code>/tournament_edit ...</code></td>
-<td>Edits tournament round information</td>
-</tr>
-<tr class="even">
-<td><code>/generate_rounds ...</code></td>
-<td>Generates round pairings</td>
-</tr>
-<tr class="odd">
-<td><code>/brackets na|emea|latam|apac|worlds</code></td>
-<td>Posts the bracket links for a region</td>
-</tr>
-</tbody>
-</table>
-<h2 id="role-message--ticket-button">Role message / Ticket button</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Command</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>/role_message</code></td>
-<td>Posts a role-assignment message</td>
-</tr>
-<tr class="even">
-<td><code>/add_ticket_button</code></td>
-<td>Posts a "Create Ticket" button in the current channel. Clicking it
-opens a private Discord thread and invites the requester. Replies for
-these tickets go in the thread.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="predictions--bans">Predictions &amp; bans</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Command</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>/open_predictions</code></td>
-<td>Opens the prediction window for the current round</td>
-</tr>
-<tr class="even">
-<td><code>/close_predictions</code></td>
-<td>Closes predictions</td>
-</tr>
-<tr class="odd">
-<td><code>/process_predictions</code></td>
-<td>Scores predictions and awards points</td>
-</tr>
-<tr class="even">
-<td><code>/close_ban_predictions</code></td>
-<td>Closes ban predictions</td>
-</tr>
-<tr class="odd">
-<td><code>/process_ban_predictions</code></td>
-<td>Scores ban predictions</td>
-</tr>
-<tr class="even">
-<td><code>/add_ban_result</code></td>
-<td>Records the actual ban result for scoring</td>
-</tr>
-<tr class="odd">
-<td><code>/worlds</code></td>
-<td>Posts Worlds bracket info</td>
-</tr>
-<tr class="even">
-<td><code>/worlds_admin</code></td>
-<td>Admin controls for Worlds</td>
-</tr>
-</tbody>
-</table>
-<footer class="guide-footer">
-  <a href="../">Battle Frontier home</a>
-</footer>
+</table></div>
+<p>Announcement text accepts up to 4,000 characters. For a reply, copy the 17–20 character message ID in the current channel. For <code>/say</code>, keep the message within 2,000 characters. All four commands confirm privately. See <a href="../admin/#who-can-do-what">staff and lead access</a>.</p>
+<h2 id="run-league-operations">Run league operations</h2>
+<ul>
+<li><strong>Match threads.</strong> With Manage Channels, use <code>/generate_rounds</code> with a region, a whole round number from 1–7, and a channel that supports private threads. Check the existing threads first. Each run can create duplicates. Invite the intended teams after creation.</li>
+<li><strong>Team ban slots.</strong> <code>/ban</code> accepts the team, opponent and two slot numbers (1 or higher). It saves one open entry per submitting user and attempts a confirmation DM. A later submission overwrites that user’s entry. Locking, reviewing and exporting through Discord are currently disconnected.</li>
+<li><strong>Worlds.</strong> View qualifications with <code>/worlds</code>. Use <code>/worlds_admin add</code> with team, region and tier, then check for duplicates. <code>/worlds_admin reset</code> clears all four regions immediately. Both admin commands default to Manage Channels.</li>
+</ul>
+<p><a href="../code-notes/">Bracket commands, paused features and known gaps</a></p>
+</article>
+</div>
 </main>
+<footer class="foot"><div class="wrap bar"><a href="../">Battle Frontier home</a><a href="#main">Back to top ↑</a></div></footer>
 </body>
 </html>

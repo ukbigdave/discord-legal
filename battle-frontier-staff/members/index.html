@@ -4,183 +4,75 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Member Instructions | Battle Frontier Discord Bot</title>
+  <title>Members &amp; captains · Battle Frontier</title>
   <link rel="stylesheet" href="../guide.css">
 </head>
 <body>
-<main>
-<nav aria-label="Guide navigation">
-  <a href="../">Battle Frontier home</a>
-</nav>
-<h1 id="7-member-instructions">Member Instructions</h1>
-<h2 id="registering--points">Registering &amp; points</h2>
-<table>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap bar">
+  <a class="brand" href="../"><span class="mark" aria-hidden="true">BF</span>Battle Frontier</a>
+  <nav aria-label="Handbook"><a href="../#guides">Guides</a><a href="../modmail/">Modmail</a><a href="../tech/">Technical</a></nav>
+</div></header>
+<main class="wrap inside" id="main">
+<a class="back" href="../">← Handbook home</a>
+<div class="intro"><h1>Members &amp; captains</h1><p>Get help from a referee, send the right evidence, and follow up on your match.</p></div>
+<div class="layout">
+<nav class="contents" aria-label="On this page"><p>On this page</p><ul>
+<li><a href="#contact-a-referee">Contact a referee</a></li>
+<li><a href="#submit-a-dispute">Submit a dispute</a></li>
+<li><a href="#follow-up-on-a-case">Follow up on a case</a></li>
+<li><a href="#league-information-and-feedback">League information and feedback</a></li>
+</ul></nav>
+<article><h2 id="contact-a-referee">Contact a referee</h2>
+<p>DM the Battle Frontier bot to start a conversation with human staff. Include the team names and what you need help with. When you receive a reply, continue in the same DM. Use <code>/help</code> for a private overview of bot commands.</p>
+<p><a href="../modmail/#find-the-thread-and-read-the-evidence">See how your DMs and attachments reach staff</a></p>
+<p>If staff provide a <strong>Create Ticket</strong> panel, click it and follow the private thread link. Post the video, a short description, and the opposing team there. <a href="../modmail/#private-discord-tickets">Using the private ticket panel</a></p>
+<h2 id="submit-a-dispute">Submit a dispute</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Reference table"><table>
 <thead>
 <tr class="header">
-<th>Command</th>
-<th>Description</th>
+<th>Choose this command</th>
+<th>When to use it</th>
+<th>Also include</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>/register zygarden_username:&lt;name&gt;</code></td>
-<td>Links your Discord account to your Zygarden username and gives you
-50 starting points</td>
+<td><code>/dispute technical error</code></td>
+<td>A battle or game issue</td>
+<td>A video evidence link</td>
 </tr>
 <tr class="even">
-<td><code>/update zygarden_username:&lt;name&gt;</code></td>
-<td>Updates your linked Zygarden username</td>
+<td><code>/dispute coordination</code></td>
+<td>A scheduling or communications issue</td>
+<td>Captain and player time zones for the screenshots</td>
 </tr>
 <tr class="odd">
-<td><code>/points</code></td>
-<td>Shows your current points balance</td>
+<td><code>/dispute appeal</code></td>
+<td>Ask leads to review a previous ruling</td>
+<td>The previous decision</td>
 </tr>
 </tbody>
-</table>
-<h2 id="predictions">Predictions</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Command</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>/prediction outcome matchup:&lt;id&gt; amount:&lt;n&gt;</code></td>
-<td>Predict the winner of a match, wagering points</td>
-</tr>
-<tr class="even">
-<td><code>/prediction ban &lt;league&gt; pokemon:&lt;name&gt; amount:&lt;n&gt;</code></td>
-<td>Predict which Pokémon will be banned in a league</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>You need to be registered (via <code>/register</code>) to place
-predictions. You cannot wager more points than you currently have.</p>
-</blockquote>
-<h2 id="bans">Bans</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Command</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>/ban first_ban:&lt;slot&gt; second_ban:&lt;slot&gt; team:&lt;name&gt; opposing_team:&lt;name&gt;</code></td>
-<td>Submit your team's ban picks for a match</td>
-</tr>
-<tr class="even">
-<td><code>/lock_bans team:&lt;name&gt; opposing_team:&lt;name&gt;</code></td>
-<td>Locks your bans (they can no longer be changed)</td>
-</tr>
-<tr class="odd">
-<td><code>/get_bans team:&lt;name&gt; opposing_team:&lt;name&gt;</code></td>
-<td>Reviews your current ban picks</td>
-</tr>
-</tbody>
-</table>
-<h2 id="disputes">Disputes</h2>
-<p>Use <code>/dispute</code> to submit a dispute with your referee team.
-Choose the appropriate subcommand:</p>
+</table></div>
+<p>If you’re unsure which applies, DM the bot for advice. For every submission, prepare:</p>
 <ul>
-<li><code>/dispute coordination ...</code> — Scheduling / coordination
-issue</li>
-<li><code>/dispute technical_error ...</code> — Technical / game
-error</li>
-<li><code>/dispute appeal ...</code> — Appeal a previous ruling</li>
+<li>The player and captain communication screenshots as two attachments.</li>
+<li>Both teams, both captains, both players, and the score of the other games.</li>
+<li>The competition field (up to 60 characters), region and tier (up to 40 each), and the battle number or <strong>All battles</strong>.</li>
+<li>A concise description in <code>issue_details</code> (up to 1,000 characters). The combined summary must fit in one Discord message.</li>
 </ul>
-<p>You will need to provide: player comms screenshot, captain comms
-screenshot, team names, tier, region, field, and a description of the
-issue.</p>
-<p>After submitting, the bot will DM you a confirmation. DM the bot
-directly to send additional evidence to the referee team.</p>
-<h2 id="feedback">Feedback</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Command</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>/feedback title:&lt;title&gt; message:&lt;text&gt;</code></td>
-<td>Submits anonymous feedback to the feedback forum</td>
-</tr>
-</tbody>
-</table>
-<h2 id="redeem">Redeem</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Command</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>/redeem</code></td>
-<td>Claims your weekly points reward (resets every Sunday at 22:00 São
-Paulo time)</td>
-</tr>
-</tbody>
-</table>
-<h2 id="brackets">Brackets</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Command</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>/brackets na</code></td>
-<td>View NA bracket links</td>
-</tr>
-<tr class="even">
-<td><code>/brackets emea</code></td>
-<td>View EMEA bracket links</td>
-</tr>
-<tr class="odd">
-<td><code>/brackets latam</code></td>
-<td>View LATAM bracket links</td>
-</tr>
-<tr class="even">
-<td><code>/brackets apac</code></td>
-<td>View APAC bracket links</td>
-</tr>
-<tr class="odd">
-<td><code>/brackets worlds</code></td>
-<td>View Worlds bracket links</td>
-</tr>
-</tbody>
-</table>
-<h2 id="help">Help</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Command</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>/help</code></td>
-<td>Privately shows general help, plus modmail help for members with
-Manage Messages and both admin and modmail help for admins</td>
-</tr>
-</tbody>
-</table>
-<p>All bot commands now use Discord slash commands. Direct messages to
-the bot continue to open or update modmail tickets.</p>
-<footer class="guide-footer">
-  <a href="../">Battle Frontier home</a>
-</footer>
+<h2 id="follow-up-on-a-case">Follow up on a case</h2>
+<p>The bot DMs you the submission details and screenshots, then posts them in the dispute thread for referees and confirms privately. If your DMs were blocked, ask staff to check for a partially opened case before submitting again.</p>
+<p>Send extra evidence in a <strong>new DM</strong> with the teams and case details so staff can match it to the dispute. Staff receive it through <a href="../modmail/">modmail</a>.</p>
+<h2 id="league-information-and-feedback">League information and feedback</h2>
+<ul>
+<li><code>/worlds</code> privately lists qualifying teams by region. Ask staff for the published bracket links if you need the match bracket.</li>
+<li>Where Discord grants access, <code>/feedback</code> takes a title (100 characters) and message (2,000). The forum post omits public submitter attribution. The bot records the submitter in its process log. The default command permission is <strong>Manage Roles</strong>.</li>
+<li>Get server roles through Dyno. Points, weekly rewards and prediction wagers are paused. <a href="../code-notes/">Current feature status</a></li>
+</ul>
+</article>
+</div>
 </main>
+<footer class="foot"><div class="wrap bar"><a href="../">Battle Frontier home</a><a href="#main">Back to top ↑</a></div></footer>
 </body>
 </html>
